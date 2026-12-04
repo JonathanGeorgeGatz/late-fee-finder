@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>v1 — the first build (wrong on purpose)</title>
+<style>body{font:15px/1.5 system-ui;margin:24px;max-width:720px}pre{background:#f4f4f0;padding:12px;overflow:auto}b.warn{color:#b3362b}</style></head><body>
+<h1>Episode 49 — build v1 (prompt 1)</h1>
+<p><b class="warn">This build is WRONG ON PURPOSE</b> and kept runnable so you can watch it lie.
+Open <code>v1_engine.js</code> — every lie carries a <code>&lt;-- LIE</code> comment. It assumes every vendor is Net 30,
+reads money as floats, matches "LATE FEE" in the wrong case so it finds no late fees, counts duplicate rows twice,
+and never reads the discount terms at all.</p>
+<p>Load the two sample files from <code>sample/</code> (or your own):</p>
+<p>bills: <input type="file" id="b"> payments: <input type="file" id="p"> <button id="go">Run v1</button></p>
+<pre id="out">—</pre>
+<script src="v1_engine.js"></script>
+<script>
+var tb=null,tp=null;function rd(i,cb){var r=new FileReader();r.onload=function(){cb(String(r.result))};r.readAsText(i.files[0])}
+document.getElementById("go").onclick=function(){var ib=document.getElementById("b"),ip=document.getElementById("p");
+if(!ib.files[0]||!ip.files[0]){alert("load both files");return}
+rd(ib,function(x){tb=x;rd(ip,function(y){tp=y;document.getElementById("out").textContent=JSON.stringify(V1.review(tb,tp),null,2)})})};
+</script></body></html>

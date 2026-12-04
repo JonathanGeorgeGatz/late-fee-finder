@@ -1,0 +1,169 @@
+Bill,Vendor,Bill Date,Terms,Amount,Category
+B-0001,Meridian Restaurant Supply,2025-12-06,Net 30,1923.33,Supplies
+B-0002,Meridian Restaurant Supply,2025-12-20,Net 30,1374.25,Supplies
+B-0003,Meridian Restaurant Supply,2026-01-06,Net 30,-1386.85,Supplies
+B-0004,Meridian Restaurant Supply,2026-02-09,Net 30,43.11,Late fee
+B-0005,Meridian Restaurant Supply,2026-01-20,Net 30,1319.65,Supplies
+B-0006,Meridian Restaurant Supply,2026-02-06,Net 30,1535.04,Supplies
+B-0007,Meridian Restaurant Supply,2026-02-20,Net 30,1575.85,Supplies
+B-0008,Meridian Restaurant Supply,2026/03/26,Net 30,67.20,Late fee
+B-0009,Meridian Restaurant Supply,2026-03-06,Net 30,1851.65,Supplies
+B-0010,Meridian Restaurant Supply,2026-03-20,Net 30,1334.84,Supplies
+B-0011,Meridian Restaurant Supply,2026-04-06,Net 30,1571.51,Supplies
+B-0012,Meridian Restaurant Supply,2026-05-10,Net 30,89.55,Late fee
+B-0013,Meridian Restaurant Supply,2026/04/20,Net 30,1284.23,Supplies
+B-0014,Meridian Restaurant Supply,2026-05-06,Net 30,1251.19,Supplies
+B-0015,Meridian Restaurant Supply,2026-05-20,Net 30,1516.77,Supplies
+B-0016,Meridian Restaurant Supply,2026-06-23,Net,102.73,Late fee
+B-0017,Meridian Restaurant Supply,2026-06-06,Net 30,1857.60,Supplies
+B-0018,Meridian Restaurant Supply,2026/06/20,Net 30,1685.82,Supplies
+B-0019,Meridian Restaurant Supply,2026-07-06,Net 30,1447.96,Supplies
+B-0020,Meridian Restaurant Supply,2026-08-09,Net 30,109.78,Late fee
+B-0021,Meridian Restaurant Supply,2026-07-20,Net 30,1544.84,Supplies
+B-0022,Meridian Restaurant Supply,2026-08-06,Net 30,1260.50,Supplies
+B-0023,Meridian Restaurant Supply,2026-08-20,Net 30,1394.69,Supplies
+B-0024,Meridian Restaurant Supply,2026-09-06,Net 30,1637.94,Misc
+B-0025,Meridian Restaurant Supply,2026-09-20,Net 30,1769.75,Supplies
+B-0026,Meridian Restaurant Supply,2026-10-06,Net 30,1183.99,Supplies
+B-0027,Meridian Restaurant Supply,2026-10-20,Net 30,1205.90,Supplies
+B-0028,Meridian Restaurant Supply,2026-11-06,Net 30,1656.28,Supplies
+B-0029,Meridian Restaurant Supply,2026-11-20,Net 30,1697.65,Supplies
+B-0030,Valley Dairy Cooperative,2025-12-03,2/10 Net 30,1124.00,Supplies
+B-0031,Valley Dairy Cooperative,2026-01-03,2/10 Net 30,1287.50,Supplies
+B-0032,Valley Dairy Cooperative,2026-02-03,2/10 Net 30,1043.00,Misc
+B-0033,Valley Dairy Cooperative,2026-03-03,2/10 Net 30,1312.00,Supplies
+B-0034,Valley Dairy Cooperative,2026-04-03,2/10 Net 30,1189.00,Supplies
+B-0035,Valley Dairy Cooperative,2026-05-03,2/10 Net 30,1256.00,Supplies
+B-0036,Valley Dairy Cooperative,2026-06-03,2/10 Net 30,1098.00,Supplies
+B-0037,Valley Dairy Cooperative,2026-07-03,Net,1364.50,Supplies
+B-0038,Valley Dairy Cooperative,2026-08-03,2/10 Net 30,1217.00,Supplies
+B-0039,Valley Dairy Cooperative,2026-09-03,2/10 Net 30
+B-0040,Valley Dairy Cooperative,2026-10-03,2/10 Net 30,1293.00,Supplies
+B-0007,Meridian Restaurant Supply,2026-02-21,Net 30,1894.00,Supplies
+B-0041,Valley Dairy Cooperative,2026-11-03,2/10 Net 30,1428.00,Supplies
+B-0042,Brightwater Linen Service,2025-12-11,1/10 Net 30,638.00,Services
+B-0043,Brightwater Linen Service,2026-01-11,1/10 Net 30,642.00,Services
+B-0044,Brightwater Linen Service,2026-02-11,1/10 Net 30,615.00,Services
+B-0045,Brightwater Linen Service,2026-03-11,1/10 Net 30,669.00,Services
+B-0046,Brightwater Linen Service,2026-04-11,1/10 Net 30,631.00,Services
+B-0047,Brightwater Linen Service,2026-05-11,1/10 Net 30,654.00,Services
+B-0048,Brightwater Linen Service,2026-06-11,1/10 Net 30,627.00,Services
+B-0049,Brightwater Linen Service,2026-07-11,1/10 Net 30,678.00,Services
+B-0050,Brightwater Linen Service,2026-08-11,1/10 Net 30,649.00,Services
+B-0051,Brightwater Linen Service,2026-09-11,1/10 Net 30,635.00,Services
+B-0052,Brightwater Linen Service,2026-10-11,1/10 Net 30,662.00,Services
+B-0053,Brightwater Linen Service,2026-11-11,1/10 Net 30,684.00,Services
+B-0054,Harvest Ridge Produce,2025-12-02,Net 15,386.31,Misc
+B-0055,Harvest Ridge Produce,2025-12-10,Net 15,528.01,Supplies
+B-0056,Harvest Ridge Produce,2025-12-16,Net 15
+B-0057,Harvest Ridge Produce,2025-12-24,Net 15,448.19,Supplies
+B-0058,Harvest Ridge Produce,2025-12-30,Net 15,381.37,Supplies
+B-0059,Harvest Ridge Produce,2026-01-07,Net 15,361.61,Supplies
+B-0060,Harvest Ridge Produce,2026-01-13,Net 15,330.41,Supplies
+B-0061,Harvest Ridge Produce,2026-01-21,Net 15,484.46,Supplies
+B-0062,Harvest Ridge Produce,2026-01-27,Net 15,553.36,Supplies
+B-0063,Harvest Ridge Produce,2026-02-04,Net 15,391.51,Supplies
+B-0064,Harvest Ridge Produce,2026-02-10,Net 15,311.82,Supplies
+B-0065,Harvest Ridge Produce,2026-02-18,Net 15,443.25,Supplies
+B-0066,Harvest Ridge Produce,2026-02-24,Net 15,505.65,Supplies
+B-0067,Harvest Ridge Produce,2026-03-04,Net 15,474.32,Supplies
+B-0068,Harvest Ridge Produce,2026-03-10,Net 15,423.10,Supplies
+B-0069,Harvest Ridge Produce,2026-03-18,Net 15,518.00,Supplies
+B-0070,Harvest Ridge Produce,2026-03-24,Net 15,571.43,Supplies
+B-0071,Harvest Ridge Produce,2026-04-01,Net 15,577.80,Supplies
+B-0072,Harvest Ridge Produce,2026-04-07,Net 15,314.16,Supplies
+B-0073,Harvest Ridge Produce,2026-04-15,Net 15,375.39,Supplies
+B-0074,Harvest Ridge Produce,2026-04-21,Net 15,434.02,Supplies
+B-0075,Harvest Ridge Produce,2026-04-29,Net 15,424.53,Supplies
+B-0076,Harvest Ridge Produce,2026-05-05,Net 15,559.60,Supplies
+B-0077,Harvest Ridge Produce,2026-05-13,Net 15,536.59,Supplies
+B-0078,Harvest Ridge Produce,2026-05-19,Net,326.51,Supplies
+B-0079,Harvest Ridge Produce,2026-05-27,Net 15,332.75,Supplies
+B-0080,Harvest Ridge Produce,2026-06-02,Net 15,498.89,Supplies
+B-0081,Harvest Ridge Produce,2026-06-10,Net,492.00,Supplies
+B-0082,Harvest Ridge Produce,2026-06-16,Net 15,556.74,Supplies
+B-0083,Harvest Ridge Produce,2026-06-24,Net 15,573.64,Supplies
+B-0084,Harvest Ridge Produce,2026-06-30,Net 15,319.36,Supplies
+B-0085,Harvest Ridge Produce,2026-07-08,Net 15,359.79,Supplies
+B-0086,Harvest Ridge Produce,2026-07-14,Net 15,518.78,Supplies
+B-0087,Harvest Ridge Produce,2026-07-22,Net 15
+B-0088,Harvest Ridge Produce,2026-07-28,Net 15,442.86,Supplies
+B-0089,Coldbrook Seafood,2026-02-09,Net 15
+B-0090,Coldbrook Seafood,2026-04-14,Net 15,458.62,Supplies
+B-0091,Coldbrook Seafood,2026-06-10,Net 15,708.87,Supplies
+B-0092,Coldbrook Seafood,2026/08/12,Net 15,684.50,Supplies
+B-0093,Coldbrook Seafood,2026/09/16,Net 15,475.12,Supplies
+B-0094,Coldbrook Seafood,2026-10-07,Net 15,727.46,Supplies
+B-0095,Stonegate Rentals,2025/12/01,Net 30,925.00,Equipment
+B-0096,Stonegate Rentals,2026-01-01,Net 30,-925.00,Equipment
+B-0097,Stonegate Rentals,2026-02-01,Net 30,925.00,Equipment
+B-0098,Stonegate Rentals,2026-03-01,Net 30,925.00,Equipment
+B-0099,Stonegate Rentals,2026-04-01,Net 30,925.00,Equipment
+B-0100,Stonegate Rentals,2026-05-01,Net 30,925.00,Equipment
+B-0101,Stonegate Rentals,2026-06-01,Net 30,925.00,Equipment
+B-0102,Stonegate Rentals,2026-07-01,Net 30,925.00,Equipment
+B-0103,Stonegate Rentals,2026-08-01,Net 30,925.00,Equipment
+B-0104,Stonegate Rentals,2026-09-01,Net 30,925.00,Equipment
+B-0105,Stonegate Rentals,2026-10-01,Net 30,925.00,Equipment
+B-0106,Stonegate Rentals,2026-11-01,Net 30,925.00,Equipment
+B-0107,Summit Gas & Power,2025-12-15,Due on receipt,614.45,Utilities
+B-0108,Summit Gas & Power,2026-01-15,Due on receipt,507.02,Utilities
+B-0109,Summit Gas & Power,2026-02-15,Due on receipt,395.63,Utilities
+B-0110,Summit Gas & Power,2026-03-15,Due on receipt,634.61,Utilities
+B-0111,Summit Gas & Power,2026-04-15,Due on receipt,528.02,Utilities
+B-0112,Summit Gas & Power,2026-05-15,Due on receipt,686.06,Utilities
+B-0113,Summit Gas & Power,2026-06-15,Due on receipt,-583.76,Utilities
+B-0114,Summit Gas & Power,2026-06-28,Due on receipt,35.00,Late fee
+B-0115,Summit Gas & Power,2026-07-15,Due on receipt,384.68,Utilities
+B-0116,Summit Gas & Power,2026-08-15,Due on receipt,519.41,Utilities
+B-0117,Summit Gas & Power,2026-09-15,Due on receipt,-586.85,Utilities
+B-0118,Summit Gas & Power,2026-10-15,Due on receipt,553.04,Utilities
+B-0119,Summit Gas & Power,2026-11-15,Due on receipt,428.78,Utilities
+B-0120,Pinefield Insurance,2025-12-08,Net 30,1870.00,Insurance
+B-0121,Pinefield Insurance,2026-03-08,Net 30,1870.00,Insurance
+B-0122,Pinefield Insurance,2026-06-08,Net 30,1870.00,Insurance
+B-0123,Pinefield Insurance,2026-09-08,Net 30,1870.00,Insurance
+B-0124,Juniper Paper & Pack,2026-01-17,2/10 Net 45,336.21,Supplies
+B-0125,Juniper Paper & Pack,2026-02-17,2/10 Net 45,322.07,Supplies
+B-0126,Juniper Paper & Pack,2026-03-17,2/10 Net 45,373.73,Supplies
+B-0127,Juniper Paper & Pack,2026-04-17,2/10 Net 45,350.63,Supplies
+B-0128,Juniper Paper & Pack,2026-05-17,2/10 Net 45,342.30,Supplies
+B-0129,Juniper Paper & Pack,2026-06-17,2/10 Net 45,411.46,Supplies
+B-0130,Juniper Paper & Pack,2026-07-17,2/10 Net 45,368.06,Supplies
+B-0131,Juniper Paper & Pack,2026-08-17,2/10 Net 45,341.18,Supplies
+B-0132,Juniper Paper & Pack,2026-09-17,2/10 Net 45,396.20,Supplies
+B-0133,Juniper Paper & Pack,2026-10-17,2/10 Net 45,492.10,Misc
+B-0134,Oakline Equipment Repair,2026-01-21,Net 30
+B-0135,Oakline Equipment Repair,2026-03-11,Net 30,387.27,Services
+B-0136,Oakline Equipment Repair,2026-05-19,Net 30,215.32,Services
+B-0137,Oakline Equipment Repair,2026-07-22,Net 30,429.26,Services
+B-0138,Oakline Equipment Repair,2026-09-09,Net 30,423.56,Services
+B-0139,Oakline Equipment Repair,2026-10-27,Net 30,402.28,Services
+B-0140,Redfern Coffee Roasters,2025-12-24,Net 30,307.89,Supplies
+B-0141,Redfern Coffee Roasters,2026-01-24,Net 30,208.17,Supplies
+B-0142,Redfern Coffee Roasters,2026-02-24,Net 30,273.15,Supplies
+B-0143,Redfern Coffee Roasters,2026-03-24,Net 30,244.17,Supplies
+B-0144,Redfern Coffee Roasters,2026-04-24,Net 30,251.64,Supplies
+B-0145,Redfern Coffee Roasters,2026-05-24,Net 30,183.96,Supplies
+B-0146,Redfern Coffee Roasters,2026-06-24,Net,232.20,Supplies
+B-0147,Redfern Coffee Roasters,2026-07-24,Net 30,190.53,Supplies
+B-0148,Redfern Coffee Roasters,2026-08-24,Net 30,246.78,Supplies
+B-0149,Redfern Coffee Roasters,2026-09-24,Net 30,267.48,Supplies
+B-0150,Redfern Coffee Roasters,2026-10-24,Net 30,228.42,Supplies
+B-0151,Redfern Coffee Roasters,2026-11-24,Net 30,283.05,Supplies
+B-0152,Gullwing Knife Sharpening,2025-12-19,Due on receipt,95.90,Services
+B-0153,Gullwing Knife Sharpening,2026-02-19,Due on receipt,109.70,Services
+B-0154,Gullwing Knife Sharpening,2026-04-19,Due on receipt,114.85,Services
+B-0155,Gullwing Knife Sharpening,2026-06-19,Due on receipt,75.35,Misc
+B-0156,Gullwing Knife Sharpening,2026-08-19,Due on receipt,124.60,Services
+B-0157,Gullwing Knife Sharpening,2026-10-19,Due on receipt,124.75,Services
+B-0158,Bluestem Florals,2026-04-06,Net 30,273.83,Supplies
+B-0159,Bluestem Florals,2026-06-08,Net 30,447.57,Supplies
+B-0160,Bluestem Florals,2026-09-21,Net 30,-330.61,Supplies
+B-0161,Bluestem Florals,2026-10-13,Net 30,316.16,Supplies
+B-0162,Bluestem Florals,2026-11-18,Net 30,385.69,Supplies
+B-0163,Crownpoint Marketing,2026-02-05,Net 30,1450.00,Services
+B-0164,Crownpoint Marketing,2026-05-05,Net 30,1450.00,Services
+B-0165,Crownpoint Marketing,2026-08-05,Net 30,1450.00,Services
+B-0166,Crownpoint Marketing,2026-11-05,Net 30,1450.00,Services
+B-0167,Redfern Coffee Roasters,2026-11-26,Net 30,198.00,Supplies

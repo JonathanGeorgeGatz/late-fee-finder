@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Late Fee Finder — what paying on the wrong day cost you</title>
+<meta name="description" content="Free offline tool: audit your bills and payments exports for late fees, early-pay discounts you earned but never took, and bills paid twice.">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="%231f5c45"/><circle cx="16" cy="14" r="9" fill="%23f3ecd9"/><path d="M16 8v6l4 3" stroke="%2326221a" stroke-width="2.4" fill="none" stroke-linecap="round"/><rect x="9" y="25" width="14" height="4" rx="1" fill="%23b3362b"/></svg>'>
+<style>
+:root{
+  --bg:#efe7d4; --card:#f7f1e2; --card2:#efe6cf; --ink:#26221a; --mute:#6d6453; --dim:#998f7a;
+  --line:#d8cdb2; --brand:#1f5c45; --brand-ink:#f3ecd9; --stamp:#b3362b; --amber:#9a6a14;
+  --good:#1f5c45; --rail:#8c6d2f; --holeline:#cbbe9e;
+  --m:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --c:"Avenir Next Condensed","Arial Narrow","Segoe UI",system-ui,sans-serif;
+  --s:system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:6px; --shadow:0 1px 0 rgba(66,55,30,.18),0 6px 18px -12px rgba(66,55,30,.45);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:#15140f; --card:#1e1c14; --card2:#242114; --ink:#ece5d2; --mute:#a89d84; --dim:#7a715c;
+  --line:#37331f; --brand:#58a584; --brand-ink:#10231b; --stamp:#e06a56; --amber:#d9a84e;
+  --good:#58a584; --rail:#b99a51; --holeline:#454022;
+}}
+:root[data-theme=dark]{
+  --bg:#15140f; --card:#1e1c14; --card2:#242114; --ink:#ece5d2; --mute:#a89d84; --dim:#7a715c;
+  --line:#37331f; --brand:#58a584; --brand-ink:#10231b; --stamp:#e06a56; --amber:#d9a84e;
+  --good:#58a584; --rail:#b99a51; --holeline:#454022;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--s);-webkit-font-smoothing:antialiased;
+  background-image:repeating-linear-gradient(0deg,transparent 0 31px,color-mix(in srgb,var(--line) 38%,transparent) 31px 32px)}
+.wrap{max-width:1060px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left))}
+a{color:var(--brand)}
+.allt-strip{display:none}
+@media (max-width:560px){.allt-strip{display:flex;align-items:center;gap:6px;position:relative;z-index:60;padding:10px max(16px,env(safe-area-inset-left,0px));font-size:14px;font-weight:600;line-height:1.2;color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb,currentColor 14%,transparent)}}
+@media print{.allt-strip{display:none!important}}
+.bar{position:sticky;top:0;z-index:50;background:var(--brand);color:var(--brand-ink);box-shadow:var(--shadow)}
+.bar .wrap{display:flex;align-items:center;gap:12px;padding-top:10px;padding-bottom:10px}
+.bar b{font:700 20px/1 var(--c);letter-spacing:.04em;text-transform:uppercase}
+.bar .pill{font:600 11.5px var(--m);border:1px solid color-mix(in srgb,var(--brand-ink) 40%,transparent);border-radius:3px;padding:4px 8px;opacity:.95}
+.sp{flex:1}
+.bar a{color:var(--brand-ink);font-weight:600;font-size:14px;text-decoration:none;border-bottom:1px dotted color-mix(in srgb,var(--brand-ink) 60%,transparent)}
+.btn{font:600 14.5px var(--s);border:1.5px solid var(--ink);background:var(--card);color:var(--ink);
+  border-radius:var(--r);padding:11px 16px;cursor:pointer;min-height:42px}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:var(--brand-ink);font-weight:700}
+.btn.ghost{background:transparent;border-color:color-mix(in srgb,currentColor 45%,transparent);color:inherit}
+.btn:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+@media (max-width:560px){.hide-s{display:none}}
+.hero{padding:34px 0 10px}
+.eyebrow{font:700 12px var(--m);letter-spacing:.14em;text-transform:uppercase;color:var(--brand)}
+h1{font:800 clamp(30px,4.8vw,46px)/1.04 var(--c);letter-spacing:.015em;text-transform:uppercase;margin:10px 0}
+.sub{color:var(--mute);max-width:64ch;margin:0 0 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.grid2{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){.grid2{grid-template-columns:1fr 1fr}}
+.zone{padding:18px;border:1.5px dashed var(--rail);border-radius:var(--r);background:var(--card);cursor:pointer;min-height:118px}
+.zone.on{border-style:solid;border-color:var(--brand)}
+.zone h3{margin:0 0 4px;font:700 15px var(--s)}
+.zone .cols{font:12px var(--m);color:var(--mute);word-spacing:.1em}
+.zone .got{font:600 13.5px var(--m);color:var(--good);margin-top:6px}
+.dials{display:grid;gap:10px;grid-template-columns:1fr;margin:14px 0}
+@media(min-width:760px){.dials{grid-template-columns:1fr 1fr 1fr}}
+.dial{padding:12px 14px}
+.dial label{display:block;font:700 12px var(--m);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.dial select{width:100%;font:600 15px var(--s);padding:9px;border:1.5px solid var(--line);border-radius:4px;background:var(--card2);color:var(--ink);min-height:42px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.banner{display:none;align-items:center;gap:12px;padding:16px 18px;border-radius:var(--r);margin:16px 0;border:2px solid;font:800 clamp(17px,2.6vw,24px)/1.2 var(--c);letter-spacing:.05em;text-transform:uppercase}
+.banner.red{display:flex;border-color:var(--stamp);color:var(--stamp);background:color-mix(in srgb,var(--stamp) 9%,var(--card))}
+.banner.amber{display:flex;border-color:var(--amber);color:var(--amber);background:color-mix(in srgb,var(--amber) 9%,var(--card))}
+.banner.green{display:flex;border-color:var(--good);color:var(--good);background:color-mix(in srgb,var(--good) 9%,var(--card))}
+.banner.withheld{display:flex;border-color:var(--stamp);color:var(--stamp);background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--stamp) 10%,var(--card)) 0 12px,var(--card) 12px 24px)}
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));margin:14px 0}
+@media(min-width:900px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.kpi{padding:14px 16px;min-width:0}
+@media(max-width:420px){.kpi{padding:11px 12px}.kpi .v{font-size:17px}.kpi .n{font-size:11.5px}}
+.kpi .v{font:800 clamp(22px,3vw,30px)/1.1 var(--m);font-variant-numeric:tabular-nums}
+.kpi .v.hot{color:var(--stamp)} .kpi .v.ok{color:var(--good)} .kpi .v.amb{color:var(--amber)}
+.kpi .t{font:700 11.5px var(--m);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
+.kpi .n{font-size:12.5px;color:var(--mute);margin-top:4px}
+h2{font:800 20px var(--c);letter-spacing:.05em;text-transform:uppercase;margin:26px 0 10px}
+/* ——— the rack: vendor time cards ——— */
+.rackwrap{position:relative;padding:18px 0 8px}
+.rail{height:10px;border-radius:5px;background:linear-gradient(180deg,var(--rail),color-mix(in srgb,var(--rail) 60%,black));box-shadow:var(--shadow);margin:0 2px 0}
+.rack{display:flex;gap:14px;overflow-x:auto;padding:0 2px 16px;scroll-snap-type:x proximity}
+.tcard{scroll-snap-align:start;flex:0 0 228px;margin-top:-4px;background:var(--card2);border:1px solid var(--line);
+  border-radius:0 0 6px 6px;box-shadow:var(--shadow);padding:0 0 10px;position:relative}
+.tcard::before{content:"";display:block;width:34px;height:9px;border-radius:0 0 7px 7px;background:var(--bg);
+  border:1px solid var(--line);border-top:none;margin:0 auto}
+.tcard h4{margin:6px 10px 2px;font:700 13.5px/1.25 var(--c);letter-spacing:.04em;text-transform:uppercase;min-height:34px}
+.tcard .sumline{font:11px var(--m);color:var(--mute);margin:0 10px 7px}
+.punch{display:flex;justify-content:space-between;align-items:center;font:12px var(--m);padding:3.5px 10px;border-top:1px solid var(--holeline)}
+.punch .id{color:var(--dim)}
+.stamp{font:800 10px var(--m);letter-spacing:.06em;padding:1.5px 5px;border:1.5px solid;border-radius:2px;transform:rotate(-4deg)}
+.stamp.late{color:var(--stamp);border-color:var(--stamp)}
+.stamp.fee{color:var(--stamp);border-color:var(--stamp);background:color-mix(in srgb,var(--stamp) 12%,transparent)}
+.stamp.left{color:var(--amber);border-color:var(--amber)}
+.stamp.ok{color:var(--good);border-color:var(--good)}
+.stamp.took{color:var(--good);border-color:var(--good);background:color-mix(in srgb,var(--good) 12%,transparent)}
+.stamp.owe{color:var(--amber);border-color:var(--amber);background:color-mix(in srgb,var(--amber) 10%,transparent)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+.tablecard{overflow-x:auto}
+th{font:700 11px var(--m);letter-spacing:.09em;text-transform:uppercase;color:var(--mute);text-align:left;padding:10px 12px;border-bottom:2px solid var(--line)}
+td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:hover td{background:color-mix(in srgb,var(--brand) 5%,transparent)}
+td.id{font:12.5px var(--m);color:var(--dim);white-space:nowrap}
+td.money{font:600 14px var(--m);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.chip{display:inline-block;font:800 10.5px var(--m);letter-spacing:.05em;padding:2px 7px;border:1.5px solid;border-radius:2px;transform:rotate(-2deg);white-space:nowrap}
+.chip.LATEFEE,.chip.OVERPAID{color:var(--stamp);border-color:var(--stamp)}
+.chip.LEFT{color:var(--amber);border-color:var(--amber)}
+.chip.PAIDLATE{color:var(--mute);border-color:var(--mute)}
+.chip.SHORT,.chip.UNPAID{color:var(--amber);border-color:var(--amber)}
+.why{display:block;font-size:12.5px;color:var(--mute)}
+.lists{display:grid;gap:14px;grid-template-columns:1fr;margin:14px 0}
+@media(min-width:900px){.lists{grid-template-columns:1fr 1fr}}
+.mini{padding:14px 16px}
+.mini h3{margin:0 0 8px;font:800 13px var(--m);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.mini ul{margin:0;padding:0;list-style:none;font:13px var(--m)}
+.mini li{padding:4px 0;border-bottom:1px dotted var(--holeline)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.achip{font:700 12px var(--m);padding:5px 10px;border-radius:3px;border:1.5px solid var(--good);color:var(--good)}
+.achip.bad{border-color:var(--stamp);color:var(--stamp)}
+#empty{padding:38px 20px;text-align:center;color:var(--mute);font-size:15.5px}
+#results{display:none}
+footer{margin:44px 0 30px;color:var(--mute);font-size:13.5px}
+@media (prefers-reduced-motion:no-preference){
+  #results.show{animation:fin .3s ease-out}
+  @keyframes fin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+}
+@media print{.bar,.zones,.dials,.row,footer .noprint,#empty{display:none!important}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<a class="allt-strip" href="https://jonathangeorgegatz.github.io/tools/">← All free tools</a>
+<header class="bar"><div class="wrap">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="11" r="8"/><path d="M12 6.5V11l3 2.2" stroke-linecap="round"/><path d="M7 21h10" stroke-linecap="round"/></svg>
+  <b>The Late Fee Finder</b><span class="pill hide-s">runs offline · files stay on your computer</span>
+  <span class="sp"></span>
+  <a class="hide-s" href="https://jonathangeorgegatz.github.io/tools/" target="_blank" rel="noopener">More free tools</a>
+  <button class="btn ghost" id="theme" style="padding:6px 10px;min-height:34px" aria-label="Toggle dark mode">◐</button>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow">Build It With AI · Episode 49 · free tool</div>
+    <h1>What paying on the wrong day cost you</h1>
+    <p class="sub">Drop in your bills export and your payments export. The clock punches every bill in:
+    late fees your vendors billed, early-pay discounts you earned and never took, bills paid twice —
+    and the vendors you keep paying late.</p>
+  </section>
+
+  <section class="grid2 zones">
+    <div class="zone" id="zoneBills" tabindex="0" role="button" aria-label="Load bills CSV">
+      <h3>1 · Bills export (CSV)</h3>
+      <div class="cols">Bill, Vendor, Bill Date, Terms, Amount, Category</div>
+      <div class="cols" style="margin-top:4px">Terms: "Net 30" · "2/10 Net 30" · "Due on receipt" · Category "Late fee" for a vendor's finance charge</div>
+      <div class="got" id="gotBills"></div>
+      <input type="file" id="fileBills" accept=".csv,text/csv" hidden>
+    </div>
+    <div class="zone" id="zonePays" tabindex="0" role="button" aria-label="Load payments CSV">
+      <h3>2 · Payments export (CSV)</h3>
+      <div class="cols">Payment, Date, Vendor, Amount, Bill</div>
+      <div class="cols" style="margin-top:4px">"Bill" is the bill id each payment settles; partial payments are fine</div>
+      <div class="got" id="gotPays"></div>
+      <input type="file" id="filePays" accept=".csv,text/csv" hidden>
+    </div>
+  </section>
+
+  <div class="row">
+    <button class="btn" id="btnSample">Try the sample business</button>
+    <span style="color:var(--mute);font-size:13.5px">Ashgrove Catering — fictional, every crooked dollar planted on purpose</span>
+  </div>
+
+  <section class="dials">
+    <div class="card dial"><label for="dGrace">Late after due date +</label>
+      <select id="dGrace"><option value="0">0 days — the terms are the terms</option><option value="3" selected>3 days (default)</option><option value="5">5 days</option></select></div>
+    <div class="card dial"><label for="dSlack">Discount window slack</label>
+      <select id="dSlack"><option value="0">0 days — strict window</option><option value="1" selected>1 day (default)</option><option value="2">2 days</option></select></div>
+    <div class="card dial"><label for="dForgive">Forgive a short payment up to</label>
+      <select id="dForgive"><option value="0">$0 — every cent counts</option><option value="500" selected>$5 (default)</option><option value="1500">$15</option></select></div>
+  </section>
+
+  <div class="row">
+    <button class="btn primary" id="btnRun">Punch the clock</button>
+    <button class="btn" id="btnCsv" disabled>Download findings (CSV)</button>
+    <button class="btn" id="btnPrint" disabled>Print / PDF</button>
+  </div>
+
+  <div class="card" id="empty">Nothing audited yet — load your two files, or press “Try the sample business”.</div>
+
+  <section id="results">
+    <div class="banner" id="banner" role="status"></div>
+
+    <div class="kpis">
+      <div class="card kpi"><div class="t">Timing cost (the leak)</div><div class="v hot" id="kLeak">—</div><div class="n" id="kLeakN"></div></div>
+      <div class="card kpi"><div class="t">Late fees billed</div><div class="v hot" id="kFees">—</div><div class="n" id="kFeesN"></div></div>
+      <div class="card kpi"><div class="t">Discounts left on the table</div><div class="v amb" id="kLeft">—</div><div class="n" id="kLeftN"></div></div>
+      <div class="card kpi"><div class="t">Paid twice / overpaid</div><div class="v hot" id="kOver">—</div><div class="n" id="kOverN"></div></div>
+      <div class="card kpi"><div class="t">Billed</div><div class="v" id="kBilled">—</div><div class="n" id="kBilledN"></div></div>
+      <div class="card kpi"><div class="t">Paid</div><div class="v" id="kPaid">—</div><div class="n" id="kPaidN"></div></div>
+      <div class="card kpi"><div class="t">Discounts you did take</div><div class="v ok" id="kTaken">—</div><div class="n" id="kTakenN"></div></div>
+      <div class="card kpi"><div class="t">Still owed to vendors</div><div class="v amb" id="kOwed">—</div><div class="n" id="kOwedN"></div></div>
+    </div>
+
+    <h2>The time-card rack</h2>
+    <p class="sub" style="margin-top:-6px">One card per vendor, one punch per bill — red stamps are the ones that cost you.</p>
+    <div class="rackwrap"><div class="rail"></div><div class="rack" id="rack"></div></div>
+
+    <h2>Findings</h2>
+    <div class="card tablecard"><table id="findTable" aria-label="Findings">
+      <thead><tr><th>Bill</th><th>Finding</th><th>Vendor</th><th style="text-align:right">Money</th></tr></thead>
+      <tbody></tbody></table></div>
+
+    <div class="lists">
+      <div class="card mini"><h3>Refused rows (never guessed at)</h3><ul id="refList"></ul></div>
+      <div class="card mini"><h3>Benched & parked</h3><ul id="parkList"></ul></div>
+    </div>
+
+    <h2>Self-audit</h2>
+    <div class="chips" id="auditChips"></div>
+  </section>
+
+  <footer>
+    <div>From <a href="https://www.youtube.com/@jonathangatz" rel="noopener">Build It With AI — Episode 49</a>.
+    This page reads your files and changes nothing. A flag is a question to ask a vendor or a bookkeeper, never an accusation.
+    Not accounting advice.</div>
+    <div class="noprint" style="margin-top:6px"><a href="https://jonathangeorgegatz.github.io/tools/">All the free tools</a> · <a href="index.html">About this tool</a></div>
+  </footer>
+</main>
+
+<script>
+/* THE LATE FEE FINDER — engine (EP49). Pure function, no DOM, no network.
+   window.ENGINE.audit(billsCsv, paymentsCsv, dials) -> report  (also exports for node). */
+(function (root) {
+  "use strict";
+
+  var CATS = { supplies: "Supplies", services: "Services", rent: "Rent", utilities: "Utilities",
+               insurance: "Insurance", equipment: "Equipment", "late fee": "Late fee", other: "Other" };
+  var AMT = /^\$?\s*(\d{1,3}(?:,\d{3})*|\d+)(?:\.(\d{1,2}))?$/;
+
+  function parseAmount(s) {
+    var m = AMT.exec(String(s).trim());
+    if (!m) return null;
+    var cents = parseInt(m[1].replace(/,/g, ""), 10) * 100 + parseInt(((m[2] || "") + "00").slice(0, 2), 10);
+    return cents > 0 ? cents : null;
+  }
+  function parseDate(s) {
+    s = String(s).trim();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return null;
+    var y = +s.slice(0, 4), mo = +s.slice(5, 7), d = +s.slice(8, 10);
+    if (mo < 1 || mo > 12) return null;
+    var dim = [31, (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0 ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][mo - 1];
+    if (d < 1 || d > dim) return null;
+    return Math.round(Date.UTC(y, mo - 1, d) / 86400000); // day ordinal
+  }
+  function dayToIso(n) {
+    var dt = new Date(n * 86400000);
+    return dt.toISOString().slice(0, 10);
+  }
+  function parseTerms(s) {
+    var t = String(s).trim().replace(/\s+/g, " ").toLowerCase();
+    if (t === "due on receipt") return { net: 0, disc: 0, win: 0 };
+    var m = /^net (\d{1,3})$/.exec(t);
+    if (m) { var n = +m[1]; return (n >= 1 && n <= 120) ? { net: n, disc: 0, win: 0 } : null; }
+    m = /^(\d)\/(\d{1,3}) net (\d{1,3})$/.exec(t);
+    if (m) {
+      var D = +m[1], K = +m[2], N = +m[3];
+      if (D >= 1 && D <= 9 && K >= 1 && N >= 1 && N <= 120 && K < N) return { net: N, disc: D, win: K };
+    }
+    return null;
+  }
+  // RFC-ish CSV: our files never hold embedded newlines, so parse line by line (physical line numbers).
+  function parseCsvLine(line) {
+    var out = [], cur = "", inQ = false;
+    for (var i = 0; i < line.length; i++) {
+      var ch = line[i];
+      if (inQ) {
+        if (ch === '"') { if (line[i + 1] === '"') { cur += '"'; i++; } else inQ = false; }
+        else cur += ch;
+      } else if (ch === '"') inQ = true;
+      else if (ch === ",") { out.push(cur); cur = ""; }
+      else cur += ch;
+    }
+    out.push(cur);
+    return out;
+  }
+  function readTable(text, wanted, file, refusals) {
+    var lines = String(text).replace(/\r\n/g, "\n").replace(/\r/g, "\n").split("\n");
+    var rows = [], header = null, headerLen = 0, idx = {}, dataRows = 0;
+    for (var i = 0; i < lines.length; i++) {
+      if (lines[i].trim() === "") continue;
+      var rec = parseCsvLine(lines[i]);
+      if (!header) {
+        header = rec.map(function (h) { return h.trim().toLowerCase(); });
+        headerLen = rec.length;
+        for (var w = 0; w < wanted.length; w++) {
+          var at = header.indexOf(wanted[w].toLowerCase());
+          if (at < 0) { refusals.push([file, i + 1, "header is missing required columns"]); return { rows: [], dataRows: 0 }; }
+          idx[wanted[w]] = at;
+        }
+        continue;
+      }
+      dataRows++;
+      if (rec.length !== headerLen) { refusals.push([file, i + 1, "field count mismatch"]); continue; }
+      var picked = {};
+      for (var w2 = 0; w2 < wanted.length; w2++) picked[wanted[w2]] = rec[idx[wanted[w2]]];
+      rows.push({ line: i + 1, f: picked });
+    }
+    return { rows: rows, dataRows: dataRows };
+  }
+
+  function roundPct4(leak, billed) {
+    if (billed === 0) return 0;
+    // 4 dp half-up on the percentage value (leak/billed*100)
+    var num = leak * 1000000, q = Math.floor(num / billed), r = num - q * billed;
+    if (2 * r >= billed) q += 1;
+    return q / 10000;
+  }
+
+  function audit(billsCsv, paymentsCsv, dials) {
+    dials = dials || {};
+    var grace = "graceDays" in dials ? dials.graceDays : 3;
+    var slack = "slackDays" in dials ? dials.slackDays : 1;
+    var forgive = "forgiveCents" in dials ? dials.forgiveCents : 500;
+
+    var refusals = [];
+    var bt = readTable(billsCsv, ["Bill", "Vendor", "Bill Date", "Terms", "Amount", "Category"], "bills", refusals);
+    var pt = readTable(paymentsCsv, ["Payment", "Date", "Vendor", "Amount", "Bill"], "payments", refusals);
+
+    // ---- bills: validate ----
+    var validB = [];
+    bt.rows.forEach(function (r) {
+      var f = r.f;
+      var id = f["Bill"].trim(), vendor = f["Vendor"].trim();
+      var bd = parseDate(f["Bill Date"]), terms = parseTerms(f["Terms"]);
+      var amt = parseAmount(f["Amount"]);
+      var catKey = f["Category"].trim().toLowerCase();
+      var cat = CATS.hasOwnProperty(catKey) ? CATS[catKey] : null;
+      if (!id) return refusals.push(["bills", r.line, "blank bill id"]);
+      if (!vendor) return refusals.push(["bills", r.line, "blank vendor"]);
+      if (bd === null) return refusals.push(["bills", r.line, "bad date"]);
+      if (!terms) return refusals.push(["bills", r.line, "unreadable terms"]);
+      if (amt === null) return refusals.push(["bills", r.line, "bad amount"]);
+      if (!cat) return refusals.push(["bills", r.line, "unknown category"]);
+      if (cat === "Late fee" && terms.disc > 0) return refusals.push(["bills", r.line, "late fee with discount terms"]);
+      validB.push({ id: id, vendor: vendor, bd: bd, terms: terms, amt: amt, cat: cat, line: r.line });
+    });
+    // held: repeated Bill id -> keep row sorting first by (Bill Date, Vendor, Amount, Terms(raw normalized), Category)
+    var byId = {};
+    validB.forEach(function (b) { (byId[b.id] = byId[b.id] || []).push(b); });
+    var keptBills = [], heldBills = [];
+    Object.keys(byId).forEach(function (id) {
+      var g = byId[id];
+      g.sort(function (a, b2) {
+        if (a.bd !== b2.bd) return a.bd - b2.bd;
+        if (a.vendor !== b2.vendor) return a.vendor < b2.vendor ? -1 : 1;
+        if (a.amt !== b2.amt) return a.amt - b2.amt;
+        var ta = a.terms.disc + "/" + a.terms.win + "/" + a.terms.net, tb = b2.terms.disc + "/" + b2.terms.win + "/" + b2.terms.net;
+        if (ta !== tb) return ta < tb ? -1 : 1;
+        if (a.cat !== b2.cat) return a.cat < b2.cat ? -1 : 1;
+        return 0;
+      });
+      keptBills.push(g[0]);
+      for (var i = 1; i < g.length; i++) heldBills.push(g[i]);
+    });
+    keptBills.sort(function (a, b2) { return a.id < b2.id ? -1 : a.id > b2.id ? 1 : 0; }); // canonical
+
+    // ---- payments: validate ----
+    var validP = [];
+    pt.rows.forEach(function (r) {
+      var f = r.f;
+      var id = f["Payment"].trim(), vendor = f["Vendor"].trim(), ref = f["Bill"].trim();
+      var pd = parseDate(f["Date"]), amt = parseAmount(f["Amount"]);
+      if (!id) return refusals.push(["payments", r.line, "blank payment id"]);
+      if (!vendor) return refusals.push(["payments", r.line, "blank vendor"]);
+      if (pd === null) return refusals.push(["payments", r.line, "bad date"]);
+      if (amt === null) return refusals.push(["payments", r.line, "bad amount"]);
+      validP.push({ id: id, pd: pd, vendor: vendor, amt: amt, ref: ref, line: r.line });
+    });
+    var pById = {};
+    validP.forEach(function (p) { (pById[p.id] = pById[p.id] || []).push(p); });
+    var keptPays = [], heldPays = [];
+    Object.keys(pById).forEach(function (id) {
+      var g = pById[id];
+      g.sort(function (a, b2) {
+        if (a.pd !== b2.pd) return a.pd - b2.pd;
+        if (a.vendor !== b2.vendor) return a.vendor < b2.vendor ? -1 : 1;
+        if (a.amt !== b2.amt) return a.amt - b2.amt;
+        if (a.ref !== b2.ref) return a.ref < b2.ref ? -1 : 1;
+        return 0;
+      });
+      keptPays.push(g[0]);
+      for (var i = 1; i < g.length; i++) heldPays.push(g[i]);
+    });
+    keptPays.sort(function (a, b2) {
+      if (a.pd !== b2.pd) return a.pd - b2.pd;
+      return a.id < b2.id ? -1 : a.id > b2.id ? 1 : 0;
+    }); // canonical payment order
+
+    var billIndex = {};
+    keptBills.forEach(function (b) { billIndex[b.id] = b; });
+    var parked = [], applied = {};
+    keptPays.forEach(function (p) {
+      var b = billIndex[p.ref];
+      if (!p.ref || !b || b.vendor !== p.vendor) { parked.push(p); return; }
+      (applied[p.ref] = applied[p.ref] || []).push(p);
+    });
+
+    // asOf = latest kept payment date or kept bill date
+    var asOf = null;
+    keptPays.forEach(function (p) { if (asOf === null || p.pd > asOf) asOf = p.pd; });
+    keptBills.forEach(function (b) { if (asOf === null || b.bd > asOf) asOf = b.bd; });
+
+    // ---- per-bill judgment ----
+    var findings = [];          // [type, id, vendor, cents, extra]
+    var lateFees = 0, discountLeft = 0, overpaid = 0, discountTaken = 0, owedVendors = 0;
+    var cnt = { latefee: 0, discountleft: 0, overpaid: 0, paidlate: 0, short: 0, unpaidoverdue: 0,
+                discounttaken: 0, chronicvendors: 0 };
+    var lateByVendor = {}, feeByVendor = {};
+    var takenList = [];
+
+    keptBills.forEach(function (b) {
+      if (b.cat === "Late fee") {
+        lateFees += b.amt; cnt.latefee++;
+        feeByVendor[b.vendor] = (feeByVendor[b.vendor] || 0) + b.amt;
+        findings.push(["LATE FEE BILLED", b.id, b.vendor, b.amt, {}]);
+        return;
+      }
+      var pays = applied[b.id] || [];
+      var finalPaid = 0;
+      pays.forEach(function (p) { finalPaid += p.amt; });
+      var dueDate = b.bd + b.terms.net;
+      var discounted = 0, windowEnd = 0, paidByWindow = 0;
+      if (b.terms.disc > 0) {
+        discounted = b.amt - Math.floor((b.amt * b.terms.disc) / 100 + 0.5);
+        windowEnd = b.bd + b.terms.win + slack;
+        pays.forEach(function (p) { if (p.pd <= windowEnd) paidByWindow += p.amt; });
+      }
+      var target = (b.terms.disc > 0 && paidByWindow >= discounted) ? discounted : b.amt;
+      var settled = null, cum = 0;
+      for (var i = 0; i < pays.length; i++) { cum += pays[i].amt; if (cum >= target) { settled = pays[i].pd; break; } }
+
+      if (finalPaid > b.amt) {
+        var over = finalPaid - b.amt;
+        overpaid += over; cnt.overpaid++;
+        findings.push(["OVERPAID", b.id, b.vendor, over, {}]);
+        return;
+      }
+      if (b.terms.disc > 0 && paidByWindow >= b.amt) {
+        var left = b.amt - discounted;
+        discountLeft += left; cnt.discountleft++;
+        findings.push(["DISCOUNT LEFT", b.id, b.vendor, left, {}]);
+        return;
+      }
+      if (settled !== null && settled > dueDate + grace) {
+        cnt.paidlate++;
+        lateByVendor[b.vendor] = (lateByVendor[b.vendor] || 0) + 1;
+        findings.push(["PAID LATE", b.id, b.vendor, 0, { daysLate: settled - dueDate }]);
+        return;
+      }
+      if (settled === null && finalPaid > 0 && (target - finalPaid) > forgive) {
+        var sh = target - finalPaid;
+        owedVendors += sh; cnt.short++;
+        findings.push(["SHORT PAID", b.id, b.vendor, sh, {}]);
+        return;
+      }
+      if (finalPaid === 0 && asOf > dueDate + grace) {
+        owedVendors += b.amt; cnt.unpaidoverdue++;
+        findings.push(["UNPAID OVERDUE", b.id, b.vendor, b.amt, { daysOverdue: asOf - dueDate }]);
+        return;
+      }
+      if (b.terms.disc > 0 && target === discounted && settled !== null) {
+        var sv = b.amt - discounted;
+        discountTaken += sv; cnt.discounttaken++;
+        takenList.push([b.id, b.vendor, sv]);
+      }
+    });
+
+    var chronic = [];
+    Object.keys(lateByVendor).forEach(function (v) {
+      if (lateByVendor[v] >= 3) chronic.push({ vendor: v, lateCount: lateByVendor[v], feeCents: feeByVendor[v] || 0 });
+    });
+    chronic.sort(function (a, b2) { return a.vendor < b2.vendor ? -1 : 1; });
+    cnt.chronicvendors = chronic.length;
+
+    var billed = 0; keptBills.forEach(function (b) { billed += b.amt; });
+    var paidTotal = 0; keptPays.forEach(function (p) { if (parked.indexOf(p) < 0) paidTotal += p.amt; });
+    var leak = lateFees + discountLeft + overpaid;
+    var leakPct = roundPct4(leak, billed);
+    var banner = leak === 0 ? "GREEN" : (leakPct > 1.0 ? "RED" : "AMBER");
+
+    // ---- self-audit ----
+    var refB = refusals.filter(function (r) { return r[0] === "bills"; }).length;
+    var refP = refusals.filter(function (r) { return r[0] === "payments"; }).length;
+    var refusalShareOk = (bt.dataRows === 0 || refB <= bt.dataRows * 0.10) &&
+                         (pt.dataRows === 0 || refP <= pt.dataRows * 0.10);
+    var tiesSum = 0;
+    findings.forEach(function (f) {
+      if (f[0] === "LATE FEE BILLED" || f[0] === "DISCOUNT LEFT" || f[0] === "OVERPAID") tiesSum += f[3];
+    });
+    var tiesOk = tiesSum === leak;
+    var conservationOk = (keptBills.length + heldBills.length + refB === bt.dataRows) &&
+                         (keptPays.length + heldPays.length + refP === pt.dataRows);
+    var shuffleOk = true;
+    if (!dials.__noShuffle) {
+      var sh = audit(shuffleCsv(billsCsv, 7), shuffleCsv(paymentsCsv, 11),
+                     { graceDays: grace, slackDays: slack, forgiveCents: forgive, __noShuffle: true });
+      shuffleOk = sh.billed === billed && sh.leak === leak && sh.paidTotal === paidTotal &&
+                  sh.owedVendors === owedVendors && sh.discountTaken === discountTaken &&
+                  sh.counts.paidlate === cnt.paidlate && sh.counts.short === cnt.short &&
+                  sh.counts.unpaidoverdue === cnt.unpaidoverdue;
+    }
+    var trusted = refusalShareOk && tiesOk && conservationOk && shuffleOk;
+
+    var outFindings = findings.map(function (f) { return [f[0], f[1], f[2], f[3]]; });
+    outFindings.sort(function (a, b2) {
+      if (a[0] !== b2[0]) return a[0] < b2[0] ? -1 : 1;
+      return a[1] < b2[1] ? -1 : a[1] > b2[1] ? 1 : 0;
+    });
+
+    return {
+      billed: billed, paidTotal: paidTotal, leak: leak, leakPct: leakPct,
+      lateFees: lateFees, discountLeft: discountLeft, overpaid: overpaid,
+      discountTaken: discountTaken, owedVendors: owedVendors,
+      banner: trusted ? banner : "WITHHELD", asOf: asOf === null ? "" : dayToIso(asOf),
+      counts: { latefee: cnt.latefee, discountleft: cnt.discountleft, overpaid: cnt.overpaid,
+                paidlate: cnt.paidlate, short: cnt.short, unpaidoverdue: cnt.unpaidoverdue,
+                discounttaken: cnt.discounttaken, chronicvendors: cnt.chronicvendors,
+                refusedBills: refB, refusedPayments: refP, heldBills: heldBills.length,
+                heldPayments: heldPays.length, parkedPayments: parked.length,
+                keptBills: keptBills.length, keptPayments: keptPays.length },
+      findings: trusted ? outFindings : [],
+      audit: { refusalShareOk: refusalShareOk, tiesOk: tiesOk, conservationOk: conservationOk,
+               shuffleOk: shuffleOk, trusted: trusted },
+      _detail: trusted ? { findings: findings, chronic: chronic, taken: takenList,
+                           refusals: refusals, parked: parked.map(function (p) { return [p.id, p.ref, p.amt]; }),
+                           held: { bills: heldBills.map(function (b) { return b.id; }),
+                                   payments: heldPays.map(function (p) { return p.id; }) } }
+                         : { findings: [], chronic: [], taken: [], refusals: refusals, parked: [], held: { bills: [], payments: [] } }
+    };
+  }
+
+  // deterministic CSV shuffle for the self-audit (seeded LCG over data rows)
+  function shuffleCsv(text, seed) {
+    var lines = String(text).replace(/\r\n/g, "\n").replace(/\r/g, "\n").split("\n")
+      .filter(function (l) { return l.trim() !== ""; });
+    if (lines.length < 3) return text;
+    var head = lines[0], rows = lines.slice(1);
+    var s = seed >>> 0;
+    function rnd() { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }
+    for (var i = rows.length - 1; i > 0; i--) {
+      var j = Math.floor(rnd() * (i + 1));
+      var t = rows[i]; rows[i] = rows[j]; rows[j] = t;
+    }
+    return [head].concat(rows).join("\n");
+  }
+
+  var ENGINE = { audit: audit, version: "1.0.0" };
+  if (typeof module !== "undefined" && module.exports) module.exports = ENGINE;
+  root.ENGINE = ENGINE;
+})(typeof window !== "undefined" ? window : globalThis);
+
+</script>
+<script>
+var SAMPLE = { bills: "Bill,Vendor,Bill Date,Terms,Amount,Category\nB-0001,Meridian Restaurant Supply,2025-12-06,Net 30,1923.33,Supplies\nB-0002,Meridian Restaurant Supply,2025-12-20,Net 30,1374.25,Supplies\nB-0003,Meridian Restaurant Supply,2026-01-06,Net 30,1386.85,Supplies\nB-0004,Meridian Restaurant Supply,2026-02-09,Net 30,43.11,Late fee\nB-0005,Meridian Restaurant Supply,2026-01-20,Net 30,1319.65,Supplies\nB-0006,Meridian Restaurant Supply,2026-02-06,Net 30,1535.04,Supplies\nB-0007,Meridian Restaurant Supply,2026-02-20,Net 30,1575.85,Supplies\nB-0008,Meridian Restaurant Supply,2026-03-26,Net 30,67.20,Late fee\nB-0009,Meridian Restaurant Supply,2026-03-06,Net 30,1851.65,Supplies\nB-0010,Meridian Restaurant Supply,2026-03-20,Net 30,1334.84,Supplies\nB-0011,Meridian Restaurant Supply,2026-04-06,Net 30,1571.51,Supplies\nB-0012,Meridian Restaurant Supply,2026-05-10,Net 30,89.55,Late fee\nB-0013,Meridian Restaurant Supply,2026-04-20,Net 30,1284.23,Supplies\nB-0014,Meridian Restaurant Supply,2026-05-06,Net 30,1251.19,Supplies\nB-0015,Meridian Restaurant Supply,2026-05-20,Net 30,1516.77,Supplies\nB-0016,Meridian Restaurant Supply,2026-06-23,Net 30,102.73,Late fee\nB-0017,Meridian Restaurant Supply,2026-06-06,Net 30,1857.60,Supplies\nB-0018,Meridian Restaurant Supply,2026-06-20,Net 30,1685.82,Supplies\nB-0019,Meridian Restaurant Supply,2026-07-06,Net 30,1447.96,Supplies\nB-0020,Meridian Restaurant Supply,2026-08-09,Net 30,109.78,Late fee\nB-0021,Meridian Restaurant Supply,2026-07-20,Net 30,1544.84,Supplies\nB-0022,Meridian Restaurant Supply,2026-08-06,Net 30,1260.50,Supplies\nB-0023,Meridian Restaurant Supply,2026-08-20,Net 30,1394.69,Supplies\nB-0024,Meridian Restaurant Supply,2026-09-06,Net 30,1637.94,Supplies\nB-0025,Meridian Restaurant Supply,2026-09-20,Net 30,1769.75,Supplies\nB-0026,Meridian Restaurant Supply,2026-10-06,Net 30,1183.99,Supplies\nB-0027,Meridian Restaurant Supply,2026-10-20,Net 30,1205.90,Supplies\nB-0028,Meridian Restaurant Supply,2026-11-06,Net 30,1656.28,Supplies\nB-0029,Meridian Restaurant Supply,2026-11-20,Net 30,1697.65,Supplies\nB-0030,Valley Dairy Cooperative,2025-12-03,2/10 Net 30,1124.00,Supplies\nB-0031,Valley Dairy Cooperative,2026-01-03,2/10 Net 30,1287.50,Supplies\nB-0032,Valley Dairy Cooperative,2026-02-03,2/10 Net 30,1043.00,Supplies\nB-0033,Valley Dairy Cooperative,2026-03-03,2/10 Net 30,1312.00,Supplies\nB-0034,Valley Dairy Cooperative,2026-04-03,2/10 Net 30,1189.00,Supplies\nB-0035,Valley Dairy Cooperative,2026-05-03,2/10 Net 30,1256.00,Supplies\nB-0036,Valley Dairy Cooperative,2026-06-03,2/10 Net 30,1098.00,Supplies\nB-0037,Valley Dairy Cooperative,2026-07-03,2/10 Net 30,1364.50,Supplies\nB-0038,Valley Dairy Cooperative,2026-08-03,2/10 Net 30,1217.00,Supplies\nB-0039,Valley Dairy Cooperative,2026-09-03,2/10 Net 30,1149.50,Supplies\nB-0040,Valley Dairy Cooperative,2026-10-03,2/10 Net 30,1293.00,Supplies\nB-0007,Meridian Restaurant Supply,2026-02-21,Net 30,1894.00,Supplies\nB-0041,Valley Dairy Cooperative,2026-11-03,2/10 Net 30,1428.00,Supplies\nB-0042,Brightwater Linen Service,2025-12-11,1/10 Net 30,638.00,Services\nB-0043,Brightwater Linen Service,2026-01-11,1/10 Net 30,642.00,Services\nB-0044,Brightwater Linen Service,2026-02-11,1/10 Net 30,615.00,Services\nB-0045,Brightwater Linen Service,2026-03-11,1/10 Net 30,669.00,Services\nB-0046,Brightwater Linen Service,2026-04-11,1/10 Net 30,631.00,Services\nB-0047,Brightwater Linen Service,2026-05-11,1/10 Net 30,654.00,Services\nB-0048,Brightwater Linen Service,2026-06-11,1/10 Net 30,627.00,Services\nB-0049,Brightwater Linen Service,2026-07-11,1/10 Net 30,678.00,Services\nB-0050,Brightwater Linen Service,2026-08-11,1/10 Net 30,649.00,Services\nB-0051,Brightwater Linen Service,2026-09-11,1/10 Net 30,635.00,Services\nB-0052,Brightwater Linen Service,2026-10-11,1/10 Net 30,662.00,Services\nB-0053,Brightwater Linen Service,2026-11-11,1/10 Net 30,684.00,Services\nB-0054,Harvest Ridge Produce,2025-12-02,Net 15,386.31,Supplies\nB-0055,Harvest Ridge Produce,2025-12-10,Net 15,528.01,Supplies\nB-0056,Harvest Ridge Produce,2025-12-16,Net 15,606.92,Supplies\nB-0057,Harvest Ridge Produce,2025-12-24,Net 15,448.19,Supplies\nB-0058,Harvest Ridge Produce,2025-12-30,Net 15,381.37,Supplies\nB-0059,Harvest Ridge Produce,2026-01-07,Net 15,361.61,Supplies\nB-0060,Harvest Ridge Produce,2026-01-13,Net 15,330.41,Supplies\nB-0061,Harvest Ridge Produce,2026-01-21,Net 15,484.46,Supplies\nB-0062,Harvest Ridge Produce,2026-01-27,Net 15,553.36,Supplies\nB-0063,Harvest Ridge Produce,2026-02-04,Net 15,391.51,Supplies\nB-0064,Harvest Ridge Produce,2026-02-10,Net 15,311.82,Supplies\nB-0065,Harvest Ridge Produce,2026-02-18,Net 15,443.25,Supplies\nB-0066,Harvest Ridge Produce,2026-02-24,Net 15,505.65,Supplies\nB-0067,Harvest Ridge Produce,2026-03-04,Net 15,474.32,Supplies\nB-0068,Harvest Ridge Produce,2026-03-10,Net 15,423.10,Supplies\nB-0069,Harvest Ridge Produce,2026-03-18,Net 15,518.00,Supplies\nB-0070,Harvest Ridge Produce,2026-03-24,Net 15,571.43,Supplies\nB-0071,Harvest Ridge Produce,2026-04-01,Net 15,577.80,Supplies\nB-0072,Harvest Ridge Produce,2026-04-07,Net 15,314.16,Supplies\nB-0073,Harvest Ridge Produce,2026-04-15,Net 15,375.39,Supplies\nB-0074,Harvest Ridge Produce,2026-04-21,Net 15,434.02,Supplies\nB-0075,Harvest Ridge Produce,2026-04-29,Net 15,424.53,Supplies\nB-0076,Harvest Ridge Produce,2026-05-05,Net 15,559.60,Supplies\nB-0077,Harvest Ridge Produce,2026-05-13,Net 15,536.59,Supplies\nB-0078,Harvest Ridge Produce,2026-05-19,Net 15,326.51,Supplies\nB-0079,Harvest Ridge Produce,2026-05-27,Net 15,332.75,Supplies\nB-0080,Harvest Ridge Produce,2026-06-02,Net 15,498.89,Supplies\nB-0081,Harvest Ridge Produce,2026-06-10,Net 15,492.00,Supplies\nB-0082,Harvest Ridge Produce,2026-06-16,Net 15,556.74,Supplies\nB-0083,Harvest Ridge Produce,2026-06-24,Net 15,573.64,Supplies\nB-0084,Harvest Ridge Produce,2026-06-30,Net 15,319.36,Supplies\nB-0085,Harvest Ridge Produce,2026-07-08,Net 15,359.79,Supplies\nB-0086,Harvest Ridge Produce,2026-07-14,Net 15,518.78,Supplies\nB-0087,Harvest Ridge Produce,2026-07-22,Net 15,398.92,Supplies\nB-0088,Harvest Ridge Produce,2026-07-28,Net 15,442.86,Supplies\nB-0089,Coldbrook Seafood,2026-02-09,Net 15,414.51,Supplies\nB-0090,Coldbrook Seafood,2026-04-14,Net 15,458.62,Supplies\nB-0091,Coldbrook Seafood,2026-06-10,Net 15,708.87,Supplies\nB-0092,Coldbrook Seafood,2026-08-12,Net 15,684.50,Supplies\nB-0093,Coldbrook Seafood,2026-09-16,Net 15,475.12,Supplies\nB-0094,Coldbrook Seafood,2026-10-07,Net 15,727.46,Supplies\nB-0095,Stonegate Rentals,2025-12-01,Net 30,925.00,Equipment\nB-0096,Stonegate Rentals,2026-01-01,Net 30,925.00,Equipment\nB-0097,Stonegate Rentals,2026-02-01,Net 30,925.00,Equipment\nB-0098,Stonegate Rentals,2026-03-01,Net 30,925.00,Equipment\nB-0099,Stonegate Rentals,2026-04-01,Net 30,925.00,Equipment\nB-0100,Stonegate Rentals,2026-05-01,Net 30,925.00,Equipment\nB-0101,Stonegate Rentals,2026-06-01,Net 30,925.00,Equipment\nB-0102,Stonegate Rentals,2026-07-01,Net 30,925.00,Equipment\nB-0103,Stonegate Rentals,2026-08-01,Net 30,925.00,Equipment\nB-0104,Stonegate Rentals,2026-09-01,Net 30,925.00,Equipment\nB-0105,Stonegate Rentals,2026-10-01,Net 30,925.00,Equipment\nB-0106,Stonegate Rentals,2026-11-01,Net 30,925.00,Equipment\nB-0107,Summit Gas & Power,2025-12-15,Due on receipt,614.45,Utilities\nB-0108,Summit Gas & Power,2026-01-15,Due on receipt,507.02,Utilities\nB-0109,Summit Gas & Power,2026-02-15,Due on receipt,395.63,Utilities\nB-0110,Summit Gas & Power,2026-03-15,Due on receipt,634.61,Utilities\nB-0111,Summit Gas & Power,2026-04-15,Due on receipt,528.02,Utilities\nB-0112,Summit Gas & Power,2026-05-15,Due on receipt,686.06,Utilities\nB-0113,Summit Gas & Power,2026-06-15,Due on receipt,583.76,Utilities\nB-0114,Summit Gas & Power,2026-06-28,Due on receipt,35.00,Late fee\nB-0115,Summit Gas & Power,2026-07-15,Due on receipt,384.68,Utilities\nB-0116,Summit Gas & Power,2026-08-15,Due on receipt,519.41,Utilities\nB-0117,Summit Gas & Power,2026-09-15,Due on receipt,586.85,Utilities\nB-0118,Summit Gas & Power,2026-10-15,Due on receipt,553.04,Utilities\nB-0119,Summit Gas & Power,2026-11-15,Due on receipt,428.78,Utilities\nB-0120,Pinefield Insurance,2025-12-08,Net 30,1870.00,Insurance\nB-0121,Pinefield Insurance,2026-03-08,Net 30,1870.00,Insurance\nB-0122,Pinefield Insurance,2026-06-08,Net 30,1870.00,Insurance\nB-0123,Pinefield Insurance,2026-09-08,Net 30,1870.00,Insurance\nB-0124,Juniper Paper & Pack,2026-01-17,2/10 Net 45,336.21,Supplies\nB-0125,Juniper Paper & Pack,2026-02-17,2/10 Net 45,322.07,Supplies\nB-0126,Juniper Paper & Pack,2026-03-17,2/10 Net 45,373.73,Supplies\nB-0127,Juniper Paper & Pack,2026-04-17,2/10 Net 45,350.63,Supplies\nB-0128,Juniper Paper & Pack,2026-05-17,2/10 Net 45,342.30,Supplies\nB-0129,Juniper Paper & Pack,2026-06-17,2/10 Net 45,411.46,Supplies\nB-0130,Juniper Paper & Pack,2026-07-17,2/10 Net 45,368.06,Supplies\nB-0131,Juniper Paper & Pack,2026-08-17,2/10 Net 45,341.18,Supplies\nB-0132,Juniper Paper & Pack,2026-09-17,2/10 Net 45,396.20,Supplies\nB-0133,Juniper Paper & Pack,2026-10-17,2/10 Net 45,492.10,Supplies\nB-0134,Oakline Equipment Repair,2026-01-21,Net 30,215.89,Services\nB-0135,Oakline Equipment Repair,2026-03-11,Net 30,387.27,Services\nB-0136,Oakline Equipment Repair,2026-05-19,Net 30,215.32,Services\nB-0137,Oakline Equipment Repair,2026-07-22,Net 30,429.26,Services\nB-0138,Oakline Equipment Repair,2026-09-09,Net 30,423.56,Services\nB-0139,Oakline Equipment Repair,2026-10-27,Net 30,402.28,Services\nB-0140,Redfern Coffee Roasters,2025-12-24,Net 30,307.89,Supplies\nB-0141,Redfern Coffee Roasters,2026-01-24,Net 30,208.17,Supplies\nB-0142,Redfern Coffee Roasters,2026-02-24,Net 30,273.15,Supplies\nB-0143,Redfern Coffee Roasters,2026-03-24,Net 30,244.17,Supplies\nB-0144,Redfern Coffee Roasters,2026-04-24,Net 30,251.64,Supplies\nB-0145,Redfern Coffee Roasters,2026-05-24,Net 30,183.96,Supplies\nB-0146,Redfern Coffee Roasters,2026-06-24,Net 30,232.20,Supplies\nB-0147,Redfern Coffee Roasters,2026-07-24,Net 30,190.53,Supplies\nB-0148,Redfern Coffee Roasters,2026-08-24,Net 30,246.78,Supplies\nB-0149,Redfern Coffee Roasters,2026-09-24,Net 30,267.48,Supplies\nB-0150,Redfern Coffee Roasters,2026-10-24,Net 30,228.42,Supplies\nB-0151,Redfern Coffee Roasters,2026-11-24,Net 30,283.05,Supplies\nB-0152,Gullwing Knife Sharpening,2025-12-19,Due on receipt,95.90,Services\nB-0153,Gullwing Knife Sharpening,2026-02-19,Due on receipt,109.70,Services\nB-0154,Gullwing Knife Sharpening,2026-04-19,Due on receipt,114.85,Services\nB-0155,Gullwing Knife Sharpening,2026-06-19,Due on receipt,75.35,Services\nB-0156,Gullwing Knife Sharpening,2026-08-19,Due on receipt,124.60,Services\nB-0157,Gullwing Knife Sharpening,2026-10-19,Due on receipt,124.75,Services\nB-0158,Bluestem Florals,2026-04-06,Net 30,273.83,Supplies\nB-0159,Bluestem Florals,2026-06-08,Net 30,447.57,Supplies\nB-0160,Bluestem Florals,2026-09-21,Net 30,330.61,Supplies\nB-0161,Bluestem Florals,2026-10-13,Net 30,316.16,Supplies\nB-0162,Bluestem Florals,2026-11-18,Net 30,385.69,Supplies\nB-0163,Crownpoint Marketing,2026-02-05,Net 30,1450.00,Services\nB-0164,Crownpoint Marketing,2026-05-05,Net 30,1450.00,Services\nB-0165,Crownpoint Marketing,2026-08-05,Net 30,1450.00,Services\nB-0166,Crownpoint Marketing,2026-11-05,Net 30,1450.00,Services\nB-0167,Redfern Coffee Roasters,2026-11-26,Net 30,198.00,Supplies\n", payments: "Payment,Date,Vendor,Amount,Bill\nP-0050,2025-12-09,Harvest Ridge Produce,386.31,B-0054\nP-0027,2025-12-12,Valley Dairy Cooperative,1124.00,B-0030\nP-0039,2025-12-19,Brightwater Linen Service,638.00,B-0042\nP-0148,2025-12-19,Gullwing Knife Sharpening,95.90,B-0152\nP-0092,2025-12-20,Stonegate Rentals,925.00,B-0095\nP-0117,2025-12-23,Pinefield Insurance,1870.00,B-0120\nP-0051,2025-12-24,Harvest Ridge Produce,528.01,B-0055\nP-0052,2025-12-27,Harvest Ridge Produce,606.92,B-0056\nP-0104,2025-12-28,Summit Gas & Power,614.45,B-0107\nP-0053,2026-01-03,Harvest Ridge Produce,448.19,B-0057\nP-0137,2026-01-05,Redfern Coffee Roasters,307.89,B-0140\nP-0028,2026-01-07,Valley Dairy Cooperative,1287.50,B-0031\nP-0001,2026-01-10,Meridian Restaurant Supply,1923.33,B-0001\nP-0054,2026-01-10,Harvest Ridge Produce,381.37,B-0058\nP-0002,2026-01-14,Meridian Restaurant Supply,1374.25,B-0002\nP-0040,2026-01-20,Brightwater Linen Service,635.58,B-0043\nP-0056,2026-01-24,Harvest Ridge Produce,330.41,B-0060\nP-0057,2026-01-27,Harvest Ridge Produce,484.46,B-0061\nP-0093,2026-01-27,Stonegate Rentals,925.00,B-0096\nP-0105,2026-01-27,Summit Gas & Power,507.02,B-0108\nP-0055,2026-01-30,Harvest Ridge Produce,361.61,B-0059\nP-0138,2026-02-05,Redfern Coffee Roasters,208.17,B-0141\nP-0029,2026-02-11,Valley Dairy Cooperative,1022.14,B-0032\nP-0058,2026-02-13,Harvest Ridge Produce,553.36,B-0062\nP-0131,2026-02-13,Oakline Equipment Repair,215.89,B-0134\nP-0059,2026-02-17,Harvest Ridge Produce,391.51,B-0063\nP-0085,2026-02-17,Coldbrook Seafood,414.51,B-0089\nP-0149,2026-02-19,Gullwing Knife Sharpening,109.70,B-0153\nP-0060,2026-02-22,Harvest Ridge Produce,311.82,B-0064\nP-0121,2026-02-22,Juniper Paper & Pack,336.21,B-0124\nP-0094,2026-02-23,Stonegate Rentals,925.00,B-0097\nP-0003,2026-02-24,Meridian Restaurant Supply,1386.85,B-0003\nP-0005,2026-02-26,Meridian Restaurant Supply,1319.65,B-0005\nP-0004,2026-02-27,Meridian Restaurant Supply,43.11,B-0004\nP-0156,2026-02-28,Crownpoint Marketing,1450.00,B-0163\nP-0041,2026-03-01,Brightwater Linen Service,615.00,B-0044\nP-0006,2026-03-07,Meridian Restaurant Supply,1535.04,B-0006\nP-0062,2026-03-07,Harvest Ridge Produce,505.65,B-0066\nP-0106,2026-03-07,Summit Gas & Power,395.63,B-0109\nP-0030,2026-03-12,Valley Dairy Cooperative,1312.00,B-0033\nP-0061,2026-03-12,Harvest Ridge Produce,443.25,B-0065\nP-0139,2026-03-13,Redfern Coffee Roasters,273.15,B-0142\nP-0063,2026-03-16,Harvest Ridge Produce,474.32,B-0067\nP-0064,2026-03-16,Harvest Ridge Produce,423.10,B-0068\nP-0160,2026-03-19,Harvest Ridge Produce,416.00,\nP-0118,2026-03-20,Pinefield Insurance,1870.00,B-0121\nP-0095,2026-03-22,Stonegate Rentals,925.00,B-0098\nP-0042,2026-03-23,Brightwater Linen Service,669.00,B-0045\nP-0122,2026-03-24,Juniper Paper & Pack,322.07,B-0125\nP-0123,2026-03-25,Juniper Paper & Pack,373.73,B-0126\nP-0107,2026-03-29,Summit Gas & Power,634.61,B-0110\nP-0066,2026-03-31,Harvest Ridge Produce,571.43,B-0070\nP-0132,2026-03-31,Oakline Equipment Repair,384.27,B-0135\nP-0065,2026-04-01,Harvest Ridge Produce,518.00,B-0069\nP-0007,2026-04-07,Meridian Restaurant Supply,1575.85,B-0007\nP-0067,2026-04-09,Harvest Ridge Produce,577.80,B-0071\nP-0009,2026-04-11,Meridian Restaurant Supply,1851.65,B-0009\nP-0031,2026-04-12,Valley Dairy Cooperative,1189.00,B-0034\nP-0008,2026-04-13,Meridian Restaurant Supply,67.20,B-0008\nP-0010,2026-04-15,Meridian Restaurant Supply,1334.84,B-0010\nP-0140,2026-04-16,Redfern Coffee Roasters,244.17,B-0143\nP-0068,2026-04-18,Harvest Ridge Produce,314.16,B-0072\nP-0043,2026-04-19,Brightwater Linen Service,631.00,B-0046\nP-0150,2026-04-20,Gullwing Knife Sharpening,114.85,B-0154\nP-0108,2026-04-25,Summit Gas & Power,528.02,B-0111\nP-0154,2026-04-25,Bluestem Florals,273.83,B-0158\nP-0096,2026-04-26,Stonegate Rentals,925.00,B-0099\nP-0086,2026-04-27,Coldbrook Seafood,458.62,B-0090\nP-0070,2026-05-03,Harvest Ridge Produce,434.02,B-0074\nP-0071,2026-05-09,Harvest Ridge Produce,424.53,B-0075\nP-0141,2026-05-10,Redfern Coffee Roasters,251.64,B-0144\nP-0069,2026-05-13,Harvest Ridge Produce,375.39,B-0073\nP-0157,2026-05-19,Crownpoint Marketing,1450.00,B-0164\nP-0072,2026-05-22,Harvest Ridge Produce,559.60,B-0076\nP-0124,2026-05-23,Juniper Paper & Pack,350.63,B-0127\nP-0073,2026-05-24,Harvest Ridge Produce,536.59,B-0077\nP-0125,2026-05-24,Juniper Paper & Pack,335.45,B-0128\nP-0074,2026-05-25,Harvest Ridge Produce,326.51,B-0078\nP-0097,2026-05-26,Stonegate Rentals,925.00,B-0100\nP-0013,2026-05-27,Meridian Restaurant Supply,1284.23,B-0013\nP-0012,2026-05-28,Meridian Restaurant Supply,89.55,B-0012\nP-0012,2026-05-30,Harvest Ridge Produce,714.00,B-0051\nP-0032,2026-05-30,Valley Dairy Cooperative,1256.00,B-0035\nP-0044,2026-05-30,Brightwater Linen Service,654.00,B-0047\nP-0011,2026-06-01,Meridian Restaurant Supply,1571.51,B-0011\nP-0133,2026-06-01,Oakline Equipment Repair,215.32,B-0136\nP-0014,2026-06-02,Meridian Restaurant Supply,1251.19,B-0014\nP-0109,2026-06-04,Summit Gas & Power,686.06,B-0112\nP-0076,2026-06-08,Harvest Ridge Produce,498.89,B-0080\nP-0075,2026-06-09,Harvest Ridge Produce,332.75,B-0079\nP-0033,2026-06-12,Valley Dairy Cooperative,1098.00,B-0036\nP-0142,2026-06-12,Redfern Coffee Roasters,183.96,B-0145\nP-0045,2026-06-19,Brightwater Linen Service,627.00,B-0048\nP-0087,2026-06-19,Coldbrook Seafood,708.87,B-0091\nP-0151,2026-06-21,Gullwing Knife Sharpening,75.35,B-0155\nP-0078,2026-06-22,Harvest Ridge Produce,556.74,B-0082\nP-0098,2026-06-22,Stonegate Rentals,925.00,B-0101\nP-0155,2026-06-22,Bluestem Florals,447.57,B-0159\nP-0119,2026-06-25,Pinefield Insurance,1870.00,B-0122\nP-0161,2026-07-02,Summit Gas & Power,523.00,B-9999\nP-0143,2026-07-04,Redfern Coffee Roasters,232.20,B-0146\nP-0077,2026-07-05,Harvest Ridge Produce,492.00,B-0081\nP-0110,2026-07-05,Summit Gas & Power,583.76,B-0113\nP-0079,2026-07-07,Harvest Ridge Produce,573.64,B-0083\nP-0111,2026-07-07,Summit Gas & Power,35.00,B-0114\nP-0126,2026-07-10,Juniper Paper & Pack,411.46,B-0129\nP-0016,2026-07-11,Meridian Restaurant Supply,102.73,B-0016\nP-0034,2026-07-11,Valley Dairy Cooperative,1337.21,B-0037\nP-0017,2026-07-12,Meridian Restaurant Supply,1857.60,B-0017\nP-0081,2026-07-15,Harvest Ridge Produce,359.79,B-0085\nP-0015,2026-07-17,Meridian Restaurant Supply,1516.77,B-0015\nP-0018,2026-07-19,Meridian Restaurant Supply,1685.82,B-0018\nP-0080,2026-07-19,Harvest Ridge Produce,319.36,B-0084\nP-0127,2026-07-22,Juniper Paper & Pack,368.06,B-0130\nP-0099,2026-07-25,Stonegate Rentals,925.00,B-0102\nP-0046,2026-07-28,Brightwater Linen Service,678.00,B-0049\nP-0082,2026-07-28,Harvest Ridge Produce,518.78,B-0086\nP-0112,2026-07-30,Summit Gas & Power,384.68,B-0115\nP-0134,2026-08-01,Oakline Equipment Repair,429.26,B-0137\nP-0083,2026-08-02,Harvest Ridge Produce,398.92,B-0087\nP-0084,2026-08-07,Harvest Ridge Produce,442.86,B-0088\nP-0035,2026-08-12,Valley Dairy Cooperative,1217.00,B-0038\nP-0144,2026-08-14,Redfern Coffee Roasters,190.53,B-0147\nP-0088,2026-08-19,Coldbrook Seafood,684.50,B-0092\nP-0152,2026-08-19,Gullwing Knife Sharpening,124.60,B-0156\nP-0047,2026-08-20,Brightwater Linen Service,642.51,B-0050\nP-0100,2026-08-20,Stonegate Rentals,925.00,B-0103\nP-0021,2026-08-23,Meridian Restaurant Supply,1544.84,B-0021\nP-0162,2026-08-25,Valley Dairy Cooperative,1124.00,B-0001\nP-0020,2026-08-27,Meridian Restaurant Supply,109.78,B-0020\nP-0158,2026-08-27,Crownpoint Marketing,1450.00,B-0165\nP-0019,2026-09-01,Meridian Restaurant Supply,1447.96,B-0019\nP-0113,2026-09-02,Summit Gas & Power,519.41,B-0116\nP-0022,2026-09-03,Meridian Restaurant Supply,1260.50,B-0022\nP-0089,2026-09-04,Coldbrook Seafood,684.50,B-0092\nP-0145,2026-09-05,Redfern Coffee Roasters,246.78,B-0148\nP-0128,2026-09-08,Juniper Paper & Pack,341.18,B-0131\nP-0036,2026-09-14,Valley Dairy Cooperative,1149.50,B-0039\nP-0120,2026-09-21,Pinefield Insurance,1870.00,B-0123\nP-0101,2026-09-24,Stonegate Rentals,925.00,B-0104\nP-0090,2026-09-26,Coldbrook Seafood,475.12,B-0093\nP-0048,2026-09-30,Brightwater Linen Service,635.00,B-0051\nP-0135,2026-10-01,Oakline Equipment Repair,412.06,B-0138\nP-0114,2026-10-05,Summit Gas & Power,586.85,B-0117\nP-0037,2026-10-10,Valley Dairy Cooperative,1293.00,B-0040\nP-0129,2026-10-12,Juniper Paper & Pack,396.20,B-0132\nP-0024,2026-10-13,Meridian Restaurant Supply,1637.94,B-0024\nP-0049,2026-10-14,Brightwater Linen Service,662.00,B-0052\nP-0091,2026-10-14,Coldbrook Seafood,727.46,B-0094\nP-0025,2026-10-16,Meridian Restaurant Supply,1769.75,B-0025\nP-0146,2026-10-16,Redfern Coffee Roasters,267.48,B-0149\nP-0153,2026-10-20,Gullwing Knife Sharpening,124.75,B-0157\nP-0023,2026-10-21,Meridian Restaurant Supply,1394.69,B-0023\nP-0115,2026-10-23,Summit Gas & Power,553.04,B-0118\nP-0102,2026-10-27,Stonegate Rentals,925.00,B-0105\nP-0136,2026-11-08,Oakline Equipment Repair,402.28,B-0139\nP-0038,2026-11-10,Valley Dairy Cooperative,1428.00,B-0041\nP-0130,2026-11-16,Juniper Paper & Pack,492.10,B-0133\nP-0147,2026-11-19,Redfern Coffee Roasters,228.42,B-0150\nP-0116,2026-11-20,Summit Gas & Power,428.78,B-0119\nP-0103,2026-11-22,Stonegate Rentals,925.00,B-0106\nP-0026,2026-11-26,Meridian Restaurant Supply,1205.90,B-0027\nP-0159,2026-11-28,Redfern Coffee Roasters,198.00,B-0167\n" };
+</script>
+<script>
+(function(){
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+var state = { bills:null, pays:null, res:null };
+
+/* theme */
+try{ var saved = localStorage.getItem("lff-theme"); if(saved) document.documentElement.setAttribute("data-theme", saved);}catch(e){}
+$("theme").addEventListener("click", function(){
+  var cur = document.documentElement.getAttribute("data-theme");
+  var sysDark = window.matchMedia && matchMedia("(prefers-color-scheme:dark)").matches;
+  var next = (cur ? cur : (sysDark ? "dark":"light")) === "dark" ? "light":"dark";
+  document.documentElement.setAttribute("data-theme", next);
+  try{ localStorage.setItem("lff-theme", next);}catch(e){}
+});
+
+function money(c){ var neg = c<0?"-":""; c=Math.abs(c); return neg+"$"+(Math.floor(c/100)).toLocaleString("en-US")+"."+String(c%100).padStart(2,"0"); }
+
+function wire(zone, input, got, key){
+  function load(file){
+    var rd = new FileReader();
+    rd.onload = function(){ state[key]=String(rd.result);
+      got.textContent = "✓ "+file.name+" · "+(state[key].split(/\r\n|\n/).filter(function(l){return l.trim()!=="";}).length-1)+" rows";
+      zone.classList.add("on"); };
+    rd.readAsText(file);
+  }
+  zone.addEventListener("click", function(){ input.click(); });
+  zone.addEventListener("keydown", function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); input.click(); }});
+  input.addEventListener("change", function(){ if(input.files[0]) load(input.files[0]); });
+  zone.addEventListener("dragover", function(e){ e.preventDefault(); });
+  zone.addEventListener("drop", function(e){ e.preventDefault(); if(e.dataTransfer.files[0]) load(e.dataTransfer.files[0]); });
+}
+wire($("zoneBills"), $("fileBills"), $("gotBills"), "bills");
+wire($("zonePays"), $("filePays"), $("gotPays"), "pays");
+
+$("btnSample").addEventListener("click", function(){
+  state.bills = SAMPLE.bills; state.pays = SAMPLE.payments;
+  $("gotBills").textContent = "✓ ashgrove-bills.csv · "+(SAMPLE.bills.trim().split("\n").length-1)+" rows";
+  $("gotPays").textContent = "✓ ashgrove-payments.csv · "+(SAMPLE.payments.trim().split("\n").length-1)+" rows";
+  $("zoneBills").classList.add("on"); $("zonePays").classList.add("on");
+  run();
+});
+$("btnRun").addEventListener("click", run);
+["dGrace","dSlack","dForgive"].forEach(function(d){ $(d).addEventListener("change", function(){ if(state.res) run(); }); });
+$("btnPrint").addEventListener("click", function(){ window.print(); });
+$("btnCsv").addEventListener("click", function(){
+  if(!state.res) return;
+  var rows = [["Type","Bill","Vendor","Money"]];
+  state.res.findings.forEach(function(f){ rows.push([f[0],f[1],f[2],(f[3]/100).toFixed(2)]); });
+  var csv = rows.map(function(r){ return r.map(function(x){ return /[",\n]/.test(x)?'"'+String(x).replace(/"/g,'""')+'"':x; }).join(","); }).join("\r\n");
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
+  a.download = "late-fee-finder-findings.csv"; a.click();
+});
+
+var LABEL = { "LATE FEE BILLED":["LATEFEE","a late fee or finance charge your vendor billed — pure timing cost"],
+  "DISCOUNT LEFT":["LEFT","the full amount reached this vendor inside the discount window — the discount was earned and not taken"],
+  "OVERPAID":["OVERPAID","more money landed on this bill than it asked for"],
+  "PAID LATE":["PAIDLATE","settled after the due date and the grace dial — evidence; the dollars show up as the vendor's fee rows"],
+  "SHORT PAID":["SHORT","paid, but short by more than the forgiveness dial — still owed to the vendor"],
+  "UNPAID OVERDUE":["UNPAID","no payment on file and past due as of the export's own horizon"] };
+
+function run(){
+  if(!state.bills || !state.pays){ alert("Load both files first (or try the sample business)."); return; }
+  var dials = { graceDays:+$("dGrace").value, slackDays:+$("dSlack").value, forgiveCents:+$("dForgive").value };
+  var r = window.ENGINE.audit(state.bills, state.pays, dials);
+  state.res = r;
+  $("empty").style.display = "none";
+  var res = $("results"); res.style.display = "block"; res.classList.remove("show"); void res.offsetWidth; res.classList.add("show");
+  $("btnCsv").disabled = !r.audit.trusted; $("btnPrint").disabled = false;
+
+  var b = $("banner");
+  if(!r.audit.trusted){ b.className = "banner withheld"; b.textContent = "DO NOT TRUST THIS AUDIT — findings withheld (see the self-audit and the refused rows)"; }
+  else if(r.banner==="RED"){ b.className = "banner red"; b.textContent = "STOP BUYING LATE FEES — timing cost "+money(r.leak)+" = "+r.leakPct.toFixed(2)+"% of billed"; }
+  else if(r.banner==="AMBER"){ b.className = "banner amber"; b.textContent = "Timing cost "+money(r.leak)+" ("+r.leakPct.toFixed(2)+"% of billed) — worth a look"; }
+  else { b.className = "banner green"; b.textContent = "No timing cost found — every dollar left on the right day"; }
+
+  $("kLeak").textContent = money(r.leak); $("kLeakN").textContent = r.leakPct.toFixed(2)+"% of everything billed";
+  $("kFees").textContent = money(r.lateFees); $("kFeesN").textContent = r.counts.latefee+" fee line"+(r.counts.latefee===1?"":"s")+" billed by vendors";
+  $("kLeft").textContent = money(r.discountLeft); $("kLeftN").textContent = r.counts.discountleft+" bill"+(r.counts.discountleft===1?"":"s")+" paid in the window at full price";
+  $("kOver").textContent = money(r.overpaid); $("kOverN").textContent = r.counts.overpaid+" bill"+(r.counts.overpaid===1?"":"s")+" got more than it asked for";
+  $("kBilled").textContent = money(r.billed); $("kBilledN").textContent = r.counts.keptBills+" bills kept · as of "+r.asOf;
+  $("kPaid").textContent = money(r.paidTotal); $("kPaidN").textContent = r.counts.keptPayments+" payments kept · "+r.counts.parkedPayments+" parked";
+  $("kTaken").textContent = money(r.discountTaken); $("kTakenN").textContent = r.counts.discounttaken+" discount"+(r.counts.discounttaken===1?"":"s")+" actually captured";
+  $("kOwed").textContent = money(r.owedVendors); $("kOwedN").textContent = r.counts.short+" short + "+r.counts.unpaidoverdue+" unpaid & overdue";
+
+  /* rack */
+  var rack = $("rack"); rack.innerHTML = "";
+  var d = r._detail, perVendor = {};
+  d.findings.forEach(function(f){
+    var v = f[2]; (perVendor[v] = perVendor[v] || []).push(f);
+  });
+  var vendors = Object.keys(perVendor).sort(function(a,b2){
+    function w(v){ return perVendor[v].reduce(function(s,f){ return s + (f[0]==="PAID LATE"?1:0) + (f[3]||0)/100; },0); }
+    return w(b2)-w(a);
+  }).slice(0,10);
+  var chronicSet = {}; d.chronic.forEach(function(c){ chronicSet[c.vendor] = c; });
+  vendors.forEach(function(v){
+    var card = document.createElement("div"); card.className = "tcard";
+    var fs = perVendor[v];
+    var head = document.createElement("h4"); head.textContent = v; card.appendChild(head);
+    var sum = document.createElement("div"); sum.className = "sumline";
+    sum.textContent = chronicSet[v] ? ("CHRONIC — late ×"+chronicSet[v].lateCount) : (fs.length+" punch"+(fs.length===1?"":"es"));
+    card.appendChild(sum);
+    fs.slice(0,9).forEach(function(f){
+      var p = document.createElement("div"); p.className = "punch";
+      var idd = document.createElement("span"); idd.className = "id"; idd.textContent = f[1]; p.appendChild(idd);
+      var st = document.createElement("span");
+      var map = { "LATE FEE BILLED":["fee","FEE "+money(f[3])], "DISCOUNT LEFT":["left","LEFT "+money(f[3])],
+                  "OVERPAID":["late","2× "+money(f[3])], "PAID LATE":["late","LATE +"+(f[4]&&f[4].daysLate||"")+"d"],
+                  "SHORT PAID":["owe","SHORT"], "UNPAID OVERDUE":["owe","DUE "+(f[4]&&f[4].daysOverdue||"")+"d"] };
+      var mm = map[f[0]]||["ok","OK"];
+      st.className = "stamp "+mm[0]; st.textContent = mm[1]; p.appendChild(st);
+      card.appendChild(p);
+    });
+    rack.appendChild(card);
+  });
+  d.taken.slice(0,2).forEach(function(t){ /* one good-news card */ });
+
+  /* findings table */
+  var tb = $("findTable").querySelector("tbody"); tb.innerHTML = "";
+  if(!r.audit.trusted){
+    var tr0 = document.createElement("tr"); var td0 = document.createElement("td");
+    td0.colSpan = 4; td0.textContent = "Findings withheld — an audit built on refused rows isn't one this page will stand behind.";
+    tr0.appendChild(td0); tb.appendChild(tr0);
+  } else {
+    r.findings.forEach(function(f){
+      var la = LABEL[f[0]]||["",""];
+      var tr = document.createElement("tr");
+      var t1 = document.createElement("td"); t1.className = "id"; t1.textContent = f[1];
+      var t2 = document.createElement("td");
+      var ch = document.createElement("span"); ch.className = "chip "+la[0]; ch.textContent = f[0]; t2.appendChild(ch);
+      var why = document.createElement("span"); why.className = "why"; why.textContent = la[1]; t2.appendChild(why);
+      var t3 = document.createElement("td"); t3.textContent = f[2];
+      var t4 = document.createElement("td"); t4.className = "money"; t4.textContent = f[3]?money(f[3]):"—";
+      tr.appendChild(t1); tr.appendChild(t2); tr.appendChild(t3); tr.appendChild(t4); tb.appendChild(tr);
+    });
+  }
+
+  /* refusals + parked/held */
+  var rl = $("refList"); rl.innerHTML = "";
+  if(d.refusals.length===0){ var li0 = document.createElement("li"); li0.textContent = "None — every row parsed."; rl.appendChild(li0); }
+  d.refusals.slice(0,60).forEach(function(rr){
+    var li = document.createElement("li"); li.textContent = rr[0]+" line "+rr[1]+" — "+rr[2]; rl.appendChild(li);
+  });
+  if(d.refusals.length>60){ var lim = document.createElement("li"); lim.textContent = "… and "+(d.refusals.length-60)+" more"; rl.appendChild(lim); }
+  var pl = $("parkList"); pl.innerHTML = "";
+  var parts = [];
+  if(r.counts.heldBills) parts.push("HELD duplicate bill id"+(r.counts.heldBills===1?"":"s")+": "+d.held.bills.join(", "));
+  if(r.counts.heldPayments) parts.push("HELD duplicate payment id"+(r.counts.heldPayments===1?"":"s")+": "+d.held.payments.join(", "));
+  d.parked.forEach(function(p){ parts.push("PARKED "+p[0]+" ("+money(p[2])+") — names "+(p[1]?("bill “"+p[1]+"” this page can't tie to its vendor"):"no bill")+", accused of nothing"); });
+  if(parts.length===0) parts.push("Nothing benched — every payment found its bill.");
+  parts.forEach(function(t){ var li = document.createElement("li"); li.textContent = t; pl.appendChild(li); });
+
+  /* self-audit chips */
+  var ac = $("auditChips"); ac.innerHTML = "";
+  [["refusals ≤ 10% per file", r.audit.refusalShareOk], ["findings re-add to the leak", r.audit.tiesOk],
+   ["kept + refused + held = rows in", r.audit.conservationOk], ["same answer with the rows shuffled", r.audit.shuffleOk]
+  ].forEach(function(c){
+    var s = document.createElement("span"); s.className = "achip"+(c[1]?"":" bad"); s.textContent = (c[1]?"✓ ":"✗ ")+c[0]; ac.appendChild(s);
+  });
+}
+})();
+</script>
+</body>
+</html>

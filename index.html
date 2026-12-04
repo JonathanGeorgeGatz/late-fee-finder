@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Late Fee Finder — free AP timing audit from Build It With AI</title>
+<meta name="description" content="A free, offline tool that reads your bills and payments exports and totals what paying on the wrong day cost you: late fees, missed early-pay discounts, bills paid twice.">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="%231f5c45"/><circle cx="16" cy="14" r="9" fill="%23f3ecd9"/><path d="M16 8v6l4 3" stroke="%2326221a" stroke-width="2.4" fill="none" stroke-linecap="round"/><rect x="9" y="25" width="14" height="4" rx="1" fill="%23b3362b"/></svg>'>
+<style>
+:root{--bg:#efe7d4;--card:#f7f1e2;--ink:#26221a;--mute:#6d6453;--line:#d8cdb2;--brand:#1f5c45;
+  --brand-ink:#f3ecd9;--stamp:#b3362b;--amber:#9a6a14;--rail:#8c6d2f;
+  --m:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--c:"Avenir Next Condensed","Arial Narrow","Segoe UI",system-ui,sans-serif;
+  --s:system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#15140f;--card:#1e1c14;--ink:#ece5d2;
+  --mute:#a89d84;--line:#37331f;--brand:#58a584;--brand-ink:#10231b;--stamp:#e06a56;--amber:#d9a84e;--rail:#b99a51}}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.55 var(--s);
+  background-image:repeating-linear-gradient(0deg,transparent 0 31px,color-mix(in srgb,var(--line) 38%,transparent) 31px 32px)}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-left))}
+a{color:var(--brand)}
+.allt-strip{display:none}
+@media (max-width:560px){.allt-strip{display:flex;align-items:center;gap:6px;position:relative;z-index:60;padding:10px max(16px,env(safe-area-inset-left,0px));font-size:14px;font-weight:600;line-height:1.2;color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb,currentColor 14%,transparent)}}
+.bar{background:var(--brand);color:var(--brand-ink)}
+.bar .wrap{display:flex;align-items:center;gap:12px;padding:12px 18px}
+.bar b{font:700 20px/1 var(--c);letter-spacing:.04em;text-transform:uppercase}
+.bar a{color:var(--brand-ink);margin-left:auto;font-size:14px;font-weight:600}
+.eyebrow{font:700 12px var(--m);letter-spacing:.14em;text-transform:uppercase;color:var(--brand);margin-top:40px}
+h1{font:800 clamp(34px,6vw,54px)/1.02 var(--c);letter-spacing:.015em;text-transform:uppercase;margin:12px 0 14px}
+.sub{color:var(--mute);max-width:60ch}
+.cta{display:inline-block;background:var(--brand);color:var(--brand-ink);font:700 17px var(--s);
+  padding:14px 22px;border-radius:6px;text-decoration:none;margin:10px 12px 0 0}
+.cta.ghost{background:transparent;color:var(--brand);border:1.5px solid var(--brand)}
+.punchrow{display:flex;gap:10px;flex-wrap:wrap;margin:34px 0 8px}
+.stamp{font:800 12px var(--m);letter-spacing:.06em;padding:4px 9px;border:2px solid var(--stamp);
+  color:var(--stamp);border-radius:3px;transform:rotate(-3deg);background:var(--card)}
+.stamp.a{border-color:var(--amber);color:var(--amber);transform:rotate(2deg)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px 20px;margin:14px 0;
+  box-shadow:0 1px 0 rgba(66,55,30,.18),0 6px 18px -12px rgba(66,55,30,.45)}
+.card h3{margin:0 0 6px;font:800 15px var(--m);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+ul{margin:8px 0 0;padding-left:20px}li{margin:4px 0}
+.k{font:600 14px var(--m)}
+footer{margin:50px 0 34px;color:var(--mute);font-size:13.5px}
+</style>
+</head>
+<body>
+<a class="allt-strip" href="https://jonathangeorgegatz.github.io/tools/">← All free tools</a>
+<header class="bar"><div class="wrap">
+  <b>The Late Fee Finder</b>
+  <a href="https://jonathangeorgegatz.github.io/tools/">More free tools</a>
+</div></header>
+<main class="wrap">
+  <div class="eyebrow">Build It With AI · Episode 49 · free tool</div>
+  <h1>Your vendors already<br>punched the clock.<br>Did your payments?</h1>
+  <p class="sub">Every bill has a right day to be paid. Pay after it and vendors bill you late fees.
+  Pay full price inside an early-pay window and you hand back a discount you had already earned.
+  This page reads your bills export and your payments export — on your computer, nothing uploaded —
+  and totals what paying on the wrong day actually cost.</p>
+  <a class="cta" href="tool.html">Open the tool</a>
+  <a class="cta ghost" href="late-fee-finder-kit.zip">Download the full kit</a>
+  <div class="punchrow">
+    <span class="stamp">FEE $43.11</span><span class="stamp a">LEFT $25.75</span>
+    <span class="stamp">2× $684.50</span><span class="stamp a">DUE 38d</span><span class="stamp">LATE +19d</span>
+  </div>
+  <div class="card"><h3>What it punches in</h3>
+    <ul>
+      <li><span class="k">LATE FEE BILLED</span> — every late fee or finance charge a vendor put on your books: pure timing cost.</li>
+      <li><span class="k">DISCOUNT LEFT</span> — bills where the full amount reached the vendor inside a “2/10 Net 30” window: the discount was earned and never taken.</li>
+      <li><span class="k">OVERPAID</span> — bills that received more money than they asked for, including bills paid twice.</li>
+      <li><span class="k">PAID LATE</span> — the habit itself, vendor by vendor, with the chronic offenders named.</li>
+      <li>Plus the money going the other way: short payments and unpaid, overdue bills you still owe.</li>
+    </ul>
+  </div>
+  <div class="card"><h3>What's in the kit</h3>
+    <ul>
+      <li>The tool (one HTML file, runs offline) and its landing page</li>
+      <li>The three exact prompts from the episode, unedited</li>
+      <li>Both wrong builds — v1 and v2, runnable, every lie flagged in a comment</li>
+      <li>The written spec, and an independent Python implementation to check the page's math</li>
+      <li>Ashgrove Catering — a fictional year of bills and payments, including a deliberately wrecked export</li>
+    </ul>
+  </div>
+  <div class="card"><h3>Your own files</h3>
+    <p style="margin:0">Export bills and payments as CSV, retitle the columns to match the headers on the
+    drop zones, and put each vendor's real terms in the Terms column — <span class="k">Net 30</span>,
+    <span class="k">2/10 Net 30</span>, <span class="k">Due on receipt</span>. A vendor's finance charge
+    goes in as a bill with Category <span class="k">Late fee</span>. A flag is a question to ask a vendor
+    or a bookkeeper, never an accusation.</p>
+  </div>
+  <footer>From <a href="https://www.youtube.com/@jonathangatz">Build It With AI</a> ·
+    <a href="https://jonathangeorgegatz.github.io/tools/">all the free tools</a> ·
+    fictional sample data · reads your files and changes nothing · not accounting advice</footer>
+</main>
+</body>
+</html>

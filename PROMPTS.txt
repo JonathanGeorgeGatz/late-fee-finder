@@ -1,0 +1,57 @@
+THE LATE FEE FINDER — the exact prompts from Episode 49 of Build It With AI
+(Use them in order. Prompt 3 is the one that produced the shipped tool.)
+
+================================================================ PROMPT 1 ================
+
+I run a catering company and I pay a few dozen vendor bills a month. I've got two exports:
+my bills (Bill, Vendor, Bill Date, Terms, Amount, Category) and the payments I actually
+sent (Payment, Date, Vendor, Amount, Bill). Build me one HTML page I can drop both into
+that tells me where my bill-paying is costing me money and which vendors I should worry
+about.
+
+================================================================ PROMPT 2 ================
+
+That missed things I planted. Be strict this time. Assume every late payment and every
+missed discount cost me real money: check every bill against its terms, estimate the
+penalties my lateness exposes me to, total every discount I didn't take, and tell me the
+full damage. Same two files, same single HTML page.
+
+================================================================ PROMPT 3 ================
+
+Both of those were wrong in opposite directions, so now the rules are the contract. Build
+one self-contained HTML page, no network calls, that audits the two files in integer cents:
+
+1. Parsing. Strict YYYY-MM-DD calendar dates. Amounts are positive dollars, up to 2
+   decimals, optional $ and commas. Terms must be "Due on receipt", "Net N", or "D/K Net N"
+   (an early-pay discount of D percent if settled within K days). Category must be one of
+   Supplies, Services, Rent, Utilities, Insurance, Equipment, Late fee, Other. Any row that
+   breaks a rule is REFUSED out loud with its file and line number — never guessed at. A
+   duplicate Bill or Payment id is HELD: counted once, shown. A payment naming no bill, an
+   unknown bill, or a bill that belongs to a different vendor is PARKED and accused of
+   nothing. Bills are processed in Bill-id order and payments in date order, so the whole
+   audit gives the same answer with the rows shuffled.
+
+2. Findings. A bill with Category "Late fee" is a vendor's late fee or finance charge: its
+   full amount is timing cost, flagged LATE FEE BILLED. Every other kept bill gets at most
+   ONE flag, tested in this order:
+   a. OVERPAID — more money landed on the bill than it asked for.
+   b. DISCOUNT LEFT — the full amount reached the vendor inside the discount window (plus
+      the slack dial: 0 / 1 / 2 days), so the discount was earned and not taken. The
+      finding is the discount itself.
+   c. PAID LATE — settled after the due date plus the grace dial (0 / 3 / 5 days). This is
+      evidence with no dollars: the dollars of lateness are the vendor's fee rows.
+   d. SHORT PAID — paid, but short by more than the forgiveness dial ($0 / $5 / $15). That
+      money is still owed to the vendor, on its own shelf, never mixed into the leak.
+   e. UNPAID & OVERDUE — no payment on file and past due as of the export's own last date.
+      Also the vendor's shelf, not the leak.
+   A discount settled at the discounted amount inside the window is counted as a discount
+   actually taken, and a vendor with three or more late bills is listed as chronic.
+
+3. Verdict. The leak = late fees billed + discounts left on the table + overpayments.
+   Past 1.0% of everything billed, show STOP BUYING LATE FEES. And the page audits itself
+   every run — refusals under 10% per file, findings that re-add to the leak, kept +
+   refused + held = rows in, same answer shuffled — or it shows DO NOT TRUST THIS AUDIT
+   and withholds every finding.
+
+Keep the engine a pure function (window.ENGINE.audit) separate from the page, so it can be
+tested against an independent implementation.

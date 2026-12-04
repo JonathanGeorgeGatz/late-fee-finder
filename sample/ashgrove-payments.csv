@@ -1,0 +1,164 @@
+Payment,Date,Vendor,Amount,Bill
+P-0050,2025-12-09,Harvest Ridge Produce,386.31,B-0054
+P-0027,2025-12-12,Valley Dairy Cooperative,1124.00,B-0030
+P-0039,2025-12-19,Brightwater Linen Service,638.00,B-0042
+P-0148,2025-12-19,Gullwing Knife Sharpening,95.90,B-0152
+P-0092,2025-12-20,Stonegate Rentals,925.00,B-0095
+P-0117,2025-12-23,Pinefield Insurance,1870.00,B-0120
+P-0051,2025-12-24,Harvest Ridge Produce,528.01,B-0055
+P-0052,2025-12-27,Harvest Ridge Produce,606.92,B-0056
+P-0104,2025-12-28,Summit Gas & Power,614.45,B-0107
+P-0053,2026-01-03,Harvest Ridge Produce,448.19,B-0057
+P-0137,2026-01-05,Redfern Coffee Roasters,307.89,B-0140
+P-0028,2026-01-07,Valley Dairy Cooperative,1287.50,B-0031
+P-0001,2026-01-10,Meridian Restaurant Supply,1923.33,B-0001
+P-0054,2026-01-10,Harvest Ridge Produce,381.37,B-0058
+P-0002,2026-01-14,Meridian Restaurant Supply,1374.25,B-0002
+P-0040,2026-01-20,Brightwater Linen Service,635.58,B-0043
+P-0056,2026-01-24,Harvest Ridge Produce,330.41,B-0060
+P-0057,2026-01-27,Harvest Ridge Produce,484.46,B-0061
+P-0093,2026-01-27,Stonegate Rentals,925.00,B-0096
+P-0105,2026-01-27,Summit Gas & Power,507.02,B-0108
+P-0055,2026-01-30,Harvest Ridge Produce,361.61,B-0059
+P-0138,2026-02-05,Redfern Coffee Roasters,208.17,B-0141
+P-0029,2026-02-11,Valley Dairy Cooperative,1022.14,B-0032
+P-0058,2026-02-13,Harvest Ridge Produce,553.36,B-0062
+P-0131,2026-02-13,Oakline Equipment Repair,215.89,B-0134
+P-0059,2026-02-17,Harvest Ridge Produce,391.51,B-0063
+P-0085,2026-02-17,Coldbrook Seafood,414.51,B-0089
+P-0149,2026-02-19,Gullwing Knife Sharpening,109.70,B-0153
+P-0060,2026-02-22,Harvest Ridge Produce,311.82,B-0064
+P-0121,2026-02-22,Juniper Paper & Pack,336.21,B-0124
+P-0094,2026-02-23,Stonegate Rentals,925.00,B-0097
+P-0003,2026-02-24,Meridian Restaurant Supply,1386.85,B-0003
+P-0005,2026-02-26,Meridian Restaurant Supply,1319.65,B-0005
+P-0004,2026-02-27,Meridian Restaurant Supply,43.11,B-0004
+P-0156,2026-02-28,Crownpoint Marketing,1450.00,B-0163
+P-0041,2026-03-01,Brightwater Linen Service,615.00,B-0044
+P-0006,2026-03-07,Meridian Restaurant Supply,1535.04,B-0006
+P-0062,2026-03-07,Harvest Ridge Produce,505.65,B-0066
+P-0106,2026-03-07,Summit Gas & Power,395.63,B-0109
+P-0030,2026-03-12,Valley Dairy Cooperative,1312.00,B-0033
+P-0061,2026-03-12,Harvest Ridge Produce,443.25,B-0065
+P-0139,2026-03-13,Redfern Coffee Roasters,273.15,B-0142
+P-0063,2026-03-16,Harvest Ridge Produce,474.32,B-0067
+P-0064,2026-03-16,Harvest Ridge Produce,423.10,B-0068
+P-0160,2026-03-19,Harvest Ridge Produce,416.00,
+P-0118,2026-03-20,Pinefield Insurance,1870.00,B-0121
+P-0095,2026-03-22,Stonegate Rentals,925.00,B-0098
+P-0042,2026-03-23,Brightwater Linen Service,669.00,B-0045
+P-0122,2026-03-24,Juniper Paper & Pack,322.07,B-0125
+P-0123,2026-03-25,Juniper Paper & Pack,373.73,B-0126
+P-0107,2026-03-29,Summit Gas & Power,634.61,B-0110
+P-0066,2026-03-31,Harvest Ridge Produce,571.43,B-0070
+P-0132,2026-03-31,Oakline Equipment Repair,384.27,B-0135
+P-0065,2026-04-01,Harvest Ridge Produce,518.00,B-0069
+P-0007,2026-04-07,Meridian Restaurant Supply,1575.85,B-0007
+P-0067,2026-04-09,Harvest Ridge Produce,577.80,B-0071
+P-0009,2026-04-11,Meridian Restaurant Supply,1851.65,B-0009
+P-0031,2026-04-12,Valley Dairy Cooperative,1189.00,B-0034
+P-0008,2026-04-13,Meridian Restaurant Supply,67.20,B-0008
+P-0010,2026-04-15,Meridian Restaurant Supply,1334.84,B-0010
+P-0140,2026-04-16,Redfern Coffee Roasters,244.17,B-0143
+P-0068,2026-04-18,Harvest Ridge Produce,314.16,B-0072
+P-0043,2026-04-19,Brightwater Linen Service,631.00,B-0046
+P-0150,2026-04-20,Gullwing Knife Sharpening,114.85,B-0154
+P-0108,2026-04-25,Summit Gas & Power,528.02,B-0111
+P-0154,2026-04-25,Bluestem Florals,273.83,B-0158
+P-0096,2026-04-26,Stonegate Rentals,925.00,B-0099
+P-0086,2026-04-27,Coldbrook Seafood,458.62,B-0090
+P-0070,2026-05-03,Harvest Ridge Produce,434.02,B-0074
+P-0071,2026-05-09,Harvest Ridge Produce,424.53,B-0075
+P-0141,2026-05-10,Redfern Coffee Roasters,251.64,B-0144
+P-0069,2026-05-13,Harvest Ridge Produce,375.39,B-0073
+P-0157,2026-05-19,Crownpoint Marketing,1450.00,B-0164
+P-0072,2026-05-22,Harvest Ridge Produce,559.60,B-0076
+P-0124,2026-05-23,Juniper Paper & Pack,350.63,B-0127
+P-0073,2026-05-24,Harvest Ridge Produce,536.59,B-0077
+P-0125,2026-05-24,Juniper Paper & Pack,335.45,B-0128
+P-0074,2026-05-25,Harvest Ridge Produce,326.51,B-0078
+P-0097,2026-05-26,Stonegate Rentals,925.00,B-0100
+P-0013,2026-05-27,Meridian Restaurant Supply,1284.23,B-0013
+P-0012,2026-05-28,Meridian Restaurant Supply,89.55,B-0012
+P-0012,2026-05-30,Harvest Ridge Produce,714.00,B-0051
+P-0032,2026-05-30,Valley Dairy Cooperative,1256.00,B-0035
+P-0044,2026-05-30,Brightwater Linen Service,654.00,B-0047
+P-0011,2026-06-01,Meridian Restaurant Supply,1571.51,B-0011
+P-0133,2026-06-01,Oakline Equipment Repair,215.32,B-0136
+P-0014,2026-06-02,Meridian Restaurant Supply,1251.19,B-0014
+P-0109,2026-06-04,Summit Gas & Power,686.06,B-0112
+P-0076,2026-06-08,Harvest Ridge Produce,498.89,B-0080
+P-0075,2026-06-09,Harvest Ridge Produce,332.75,B-0079
+P-0033,2026-06-12,Valley Dairy Cooperative,1098.00,B-0036
+P-0142,2026-06-12,Redfern Coffee Roasters,183.96,B-0145
+P-0045,2026-06-19,Brightwater Linen Service,627.00,B-0048
+P-0087,2026-06-19,Coldbrook Seafood,708.87,B-0091
+P-0151,2026-06-21,Gullwing Knife Sharpening,75.35,B-0155
+P-0078,2026-06-22,Harvest Ridge Produce,556.74,B-0082
+P-0098,2026-06-22,Stonegate Rentals,925.00,B-0101
+P-0155,2026-06-22,Bluestem Florals,447.57,B-0159
+P-0119,2026-06-25,Pinefield Insurance,1870.00,B-0122
+P-0161,2026-07-02,Summit Gas & Power,523.00,B-9999
+P-0143,2026-07-04,Redfern Coffee Roasters,232.20,B-0146
+P-0077,2026-07-05,Harvest Ridge Produce,492.00,B-0081
+P-0110,2026-07-05,Summit Gas & Power,583.76,B-0113
+P-0079,2026-07-07,Harvest Ridge Produce,573.64,B-0083
+P-0111,2026-07-07,Summit Gas & Power,35.00,B-0114
+P-0126,2026-07-10,Juniper Paper & Pack,411.46,B-0129
+P-0016,2026-07-11,Meridian Restaurant Supply,102.73,B-0016
+P-0034,2026-07-11,Valley Dairy Cooperative,1337.21,B-0037
+P-0017,2026-07-12,Meridian Restaurant Supply,1857.60,B-0017
+P-0081,2026-07-15,Harvest Ridge Produce,359.79,B-0085
+P-0015,2026-07-17,Meridian Restaurant Supply,1516.77,B-0015
+P-0018,2026-07-19,Meridian Restaurant Supply,1685.82,B-0018
+P-0080,2026-07-19,Harvest Ridge Produce,319.36,B-0084
+P-0127,2026-07-22,Juniper Paper & Pack,368.06,B-0130
+P-0099,2026-07-25,Stonegate Rentals,925.00,B-0102
+P-0046,2026-07-28,Brightwater Linen Service,678.00,B-0049
+P-0082,2026-07-28,Harvest Ridge Produce,518.78,B-0086
+P-0112,2026-07-30,Summit Gas & Power,384.68,B-0115
+P-0134,2026-08-01,Oakline Equipment Repair,429.26,B-0137
+P-0083,2026-08-02,Harvest Ridge Produce,398.92,B-0087
+P-0084,2026-08-07,Harvest Ridge Produce,442.86,B-0088
+P-0035,2026-08-12,Valley Dairy Cooperative,1217.00,B-0038
+P-0144,2026-08-14,Redfern Coffee Roasters,190.53,B-0147
+P-0088,2026-08-19,Coldbrook Seafood,684.50,B-0092
+P-0152,2026-08-19,Gullwing Knife Sharpening,124.60,B-0156
+P-0047,2026-08-20,Brightwater Linen Service,642.51,B-0050
+P-0100,2026-08-20,Stonegate Rentals,925.00,B-0103
+P-0021,2026-08-23,Meridian Restaurant Supply,1544.84,B-0021
+P-0162,2026-08-25,Valley Dairy Cooperative,1124.00,B-0001
+P-0020,2026-08-27,Meridian Restaurant Supply,109.78,B-0020
+P-0158,2026-08-27,Crownpoint Marketing,1450.00,B-0165
+P-0019,2026-09-01,Meridian Restaurant Supply,1447.96,B-0019
+P-0113,2026-09-02,Summit Gas & Power,519.41,B-0116
+P-0022,2026-09-03,Meridian Restaurant Supply,1260.50,B-0022
+P-0089,2026-09-04,Coldbrook Seafood,684.50,B-0092
+P-0145,2026-09-05,Redfern Coffee Roasters,246.78,B-0148
+P-0128,2026-09-08,Juniper Paper & Pack,341.18,B-0131
+P-0036,2026-09-14,Valley Dairy Cooperative,1149.50,B-0039
+P-0120,2026-09-21,Pinefield Insurance,1870.00,B-0123
+P-0101,2026-09-24,Stonegate Rentals,925.00,B-0104
+P-0090,2026-09-26,Coldbrook Seafood,475.12,B-0093
+P-0048,2026-09-30,Brightwater Linen Service,635.00,B-0051
+P-0135,2026-10-01,Oakline Equipment Repair,412.06,B-0138
+P-0114,2026-10-05,Summit Gas & Power,586.85,B-0117
+P-0037,2026-10-10,Valley Dairy Cooperative,1293.00,B-0040
+P-0129,2026-10-12,Juniper Paper & Pack,396.20,B-0132
+P-0024,2026-10-13,Meridian Restaurant Supply,1637.94,B-0024
+P-0049,2026-10-14,Brightwater Linen Service,662.00,B-0052
+P-0091,2026-10-14,Coldbrook Seafood,727.46,B-0094
+P-0025,2026-10-16,Meridian Restaurant Supply,1769.75,B-0025
+P-0146,2026-10-16,Redfern Coffee Roasters,267.48,B-0149
+P-0153,2026-10-20,Gullwing Knife Sharpening,124.75,B-0157
+P-0023,2026-10-21,Meridian Restaurant Supply,1394.69,B-0023
+P-0115,2026-10-23,Summit Gas & Power,553.04,B-0118
+P-0102,2026-10-27,Stonegate Rentals,925.00,B-0105
+P-0136,2026-11-08,Oakline Equipment Repair,402.28,B-0139
+P-0038,2026-11-10,Valley Dairy Cooperative,1428.00,B-0041
+P-0130,2026-11-16,Juniper Paper & Pack,492.10,B-0133
+P-0147,2026-11-19,Redfern Coffee Roasters,228.42,B-0150
+P-0116,2026-11-20,Summit Gas & Power,428.78,B-0119
+P-0103,2026-11-22,Stonegate Rentals,925.00,B-0106
+P-0026,2026-11-26,Meridian Restaurant Supply,1205.90,B-0027
+P-0159,2026-11-28,Redfern Coffee Roasters,198.00,B-0167
